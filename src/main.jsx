@@ -13,8 +13,10 @@ import {
   SlidersHorizontal,
   ArrowLeft,
 } from "lucide-react";
-import data from "./data/catalog.json";
-import pixels from "./data/pixel-manifest.json";
+import data from "./current-catalog.mjs";
+import originalPixels from "./data/pixel-manifest.json";
+import newPixels from "./data/pixel-nov2026.json";
+const pixels = { ...originalPixels, ...newPixels };
 import {
   categories,
   origins,
@@ -46,6 +48,7 @@ const resetFilters = {
   coverage: "全部资料",
 };
 const REPO = "https://github.com/MoZhang1/anagram-block-guide";
+const countByOrigin = (origin) => data.blocks.filter((block) => block.origin === origin).length;
 
 function Directory({
   state,
@@ -313,6 +316,7 @@ function Detail({
                 : block.origin}
           </span>
         </div>
+        {block.introducedFirmware && <p className="firmware-note">KosmOS {block.introducedFirmware} 新增</p>}
         <div className="dex-entry">{dexDescription(block)}</div>
         <PanelGuide block={block} />
         <details className="provenance">
@@ -348,7 +352,7 @@ function Detail({
                 : `KosmOS ${data.firmware}`}
             </p>
             <p>
-              像素图由原图缩色生成，仅作列表辨识；右侧使用未处理原图。图片与品牌归各权利人所有。
+              像素图由参考图缩色生成，仅作列表辨识；右侧使用参考图。图片与品牌归各权利人所有。
             </p>
           </div>
         </details>
@@ -386,15 +390,15 @@ function About({ close }) {
       <div className="about-copy technical-copy">
         <h2>收录说明</h2>
         <p>
-          截至 {data.updated}，共 121 个原厂条目、97 个 Marketplace 扩展与 15 个
+          截至 {data.updated}，共 {countByOrigin("原厂")} 个原厂条目、{countByOrigin("Marketplace")} 个 Marketplace 扩展与 {countByOrigin("Guitar Essentials")} 个
           Guitar Essentials 特别版参考条目。不同箱体／艺术家 IR
-          分别计数；条目数不等于独立算法数，也不代表全部已解锁。
+          分别计数；条目数不等于独立算法数，也不代表全部已解锁。最新核对固件为 KosmOS {data.firmware}，外观图取自 Suite {data.suite} 及官方商店。
         </p>
         <p>
           中文介绍与调节建议是辅助参考，不是厂商认证译本或实机试听结论。资料、范围及版本差异在各单块的“资料与版本”中保留；未核实的参数不猜测。
         </p>
         <p>
-          面板热点只标注已有完整英文标签匹配的控件。像素缩略图是原图的低色数版本，右侧始终显示原始图片；外观图不代表完整参数页。
+          面板热点只标注已有完整英文标签匹配的控件。像素缩略图是参考图的低色数版本，右侧显示清晰参考图；外观图不代表完整参数页。
         </p>
         <p>预设分区另收录 Darkglass Suite 6.11.0 随包的 36 条贝斯工厂预设，展示基础链路、旁通状态与参数。它不是当前设备读取结果，也不含 Guitar Essentials、社区预设和场景绑定。用途与调节建议属于编辑分析；歌曲或乐手出处未确认时明确标注。</p>
         <p>

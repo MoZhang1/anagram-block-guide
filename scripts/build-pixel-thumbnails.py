@@ -2,6 +2,7 @@
 
 Requires Pillow. Each sprite uses a 40px logical canvas / 24-color palette.
 """
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -10,7 +11,16 @@ from PIL import Image, ImageEnhance, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public' / 'images' / 'pixel'
 OUT.mkdir(parents=True, exist_ok=True)
-blocks = json.loads((ROOT / 'src/data/catalog.json').read_text())['blocks']
+p = argparse.ArgumentParser()
+p.add_argument('--nov2026', action='store_true', help='Generate only November additions; preserve old sprites')
+args = p.parse_args()
+if args.nov2026:
+    blocks = json.loads((ROOT / 'src/data/firmware-nov2026.json').read_text())['added']
+    blocks += json.loads((ROOT / 'src/data/marketplace-nov2026.json').read_text())
+    manifest_name = 'pixel-nov2026.json'
+else:
+    blocks = json.loads((ROOT / 'src/data/catalog.json').read_text())['blocks']
+    manifest_name = 'pixel-manifest.json'
 manifest = {}
 for block in blocks:
     source = ROOT / 'public' / block['images'][0]['src']
@@ -34,6 +44,6 @@ for block in blocks:
         'sourceSha256': hashlib.sha256(source.read_bytes()).hexdigest(),
         'method': 'source-derived-40px-24color',
     }
-(ROOT / 'src/data/pixel-manifest.json').write_text(
+(ROOT / 'src/data' / manifest_name).write_text(
     json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
 print(f'Generated {len(manifest)} pixel thumbnails; original images unchanged.')

@@ -8,9 +8,7 @@ import {
   categories,
   normalize,
 } from "../src/catalog.mjs";
-const data = JSON.parse(
-  fs.readFileSync(new URL("../src/data/catalog.json", import.meta.url)),
-);
+import data from "../src/current-catalog.mjs";
 const b = data.blocks;
 const control = (block, name) => b.find(x => x.name === block).controls.find(c => c.name === name);
 test('specific controls retain their documented meaning', () => {
@@ -50,9 +48,9 @@ test('parameter listening advice participates in search', () => {
   assert(filterBlocks(b,{query:'负值渐入'}).some(x=>x.name === 'Cognate Polymath'));
 });
 test("scope matches official snapshots", () => {
-  assert.equal(b.length, 233);
-  assert.equal(b.filter((x) => x.origin === "原厂").length, 121);
-  assert.equal(b.filter((x) => x.origin === "Marketplace").length, 97);
+  assert.equal(b.length, 272);
+  assert.equal(b.filter((x) => x.origin === "原厂").length, 124);
+  assert.equal(b.filter((x) => x.origin === "Marketplace").length, 133);
   assert.equal(b.filter((x) => x.origin === "Guitar Essentials").length, 15);
   assert.equal(new Set(b.map((x) => x.id)).size, b.length);
 });
@@ -123,7 +121,7 @@ test("filters intersect and can be reset", () => {
         x.category === "均衡与动态",
     ),
   );
-  assert.equal(filterBlocks(b).length, 233);
+  assert.equal(filterBlocks(b).length, 272);
   assert.equal(filterBlocks(b, { coverage: "面板待核实" }).length, 15);
   assert.equal(filterBlocks(b, { coverage: "可图文定位" }).length, 128);
   assert.equal(readRoute('#coverage=' + encodeURIComponent('可图文定位')).coverage, '可图文定位');

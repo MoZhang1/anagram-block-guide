@@ -1,6 +1,6 @@
 import bank from './data/factory-presets.json' with { type: 'json' };
 import notes from './data/preset-notes.json' with { type: 'json' };
-import catalog from './data/catalog.json' with { type: 'json' };
+import catalog from './current-catalog.mjs';
 import { normalize, readRoute, writeRoute } from './catalog.mjs';
 
 const ids = {

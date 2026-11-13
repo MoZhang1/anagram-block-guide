@@ -1,0 +1,236 @@
+{
+  "factory-hi-five-103": {
+    "src": "images/pixel/factory-hi-five-103.png",
+    "source": "images/factory/factory-hi-five-103.webp",
+    "sourceSha256": "fb8aebe82f03d7306782d29839cfd49367fd38844239b1ed0b15a0ff23ebf5ac",
+    "method": "source-derived-40px-24color"
+  },
+  "factory-pheral-91-phaser": {
+    "src": "images/pixel/factory-pheral-91-phaser.png",
+    "source": "images/factory/factory-pheral-91-phaser.webp",
+    "sourceSha256": "62a103b25762377a9ac616aec1309b94f8f74cb15a0d022eaf438a584501c52e",
+    "method": "source-derived-40px-24color"
+  },
+  "factory-swe-nordline-4x10": {
+    "src": "images/pixel/factory-swe-nordline-4x10.png",
+    "source": "images/factory/factory-swe-nordline-4x10.webp",
+    "sourceSha256": "b94074192c27049c153a0d3297226e6be2af1b35a10172a674a92f0ce32ea054",
+    "method": "source-derived-40px-24color"
+  },
+  "market-agricola-abc755-bass-amplifier": {
+    "src": "images/pixel/market-agricola-abc755-bass-amplifier.png",
+    "source": "images/market/market-agricola-abc755-bass-amplifier.webp",
+    "sourceSha256": "0c3b0e8ec10aabf42ec566734375c09ec91d4bddfce0c1af0b6d46fb3fc5f34f",
+    "method": "source-derived-40px-24color"
+  },
+  "market-iv-4n-tube-compressor": {
+    "src": "images/pixel/market-iv-4n-tube-compressor.png",
+    "source": "images/market/market-iv-4n-tube-compressor.webp",
+    "sourceSha256": "3e01a66d532d4e67aa79877cf5e636fc6460aa853b0cea8742402fba29d0c480",
+    "method": "source-derived-40px-24color"
+  },
+  "market-shimmer-delay-ambient-machine": {
+    "src": "images/pixel/market-shimmer-delay-ambient-machine.png",
+    "source": "images/market/market-shimmer-delay-ambient-machine.webp",
+    "sourceSha256": "e07cb435abbaa6b4e8c6c87ad2df457ee5dec1106736644b147642bcb788f703",
+    "method": "source-derived-40px-24color"
+  },
+  "market-dim-d-320": {
+    "src": "images/pixel/market-dim-d-320.png",
+    "source": "images/market/market-dim-d-320.webp",
+    "sourceSha256": "704a7137385c36a1399a8d603f124014d6ac240906934eb76146372632f85003",
+    "method": "source-derived-40px-24color"
+  },
+  "market-braid-231": {
+    "src": "images/pixel/market-braid-231.png",
+    "source": "images/market/market-braid-231.webp",
+    "sourceSha256": "65b7dbb739dadcb30d40ffe62ef6079d97e6ef362e0d5182a7f19fe307f753e6",
+    "method": "source-derived-40px-24color"
+  },
+  "market-open-drive": {
+    "src": "images/pixel/market-open-drive.png",
+    "source": "images/market/market-open-drive.webp",
+    "sourceSha256": "48ca5283adc31854d5378b0eeffbb0164b72f44ede4101d2683b043a7ee88faf",
+    "method": "source-derived-40px-24color"
+  },
+  "market-prime-drive": {
+    "src": "images/pixel/market-prime-drive.png",
+    "source": "images/market/market-prime-drive.webp",
+    "sourceSha256": "73278009c495b0cccf3552296fae348106a20b6e39153b883a1d010731867540",
+    "method": "source-derived-40px-24color"
+  },
+  "market-rodent-distortion": {
+    "src": "images/pixel/market-rodent-distortion.png",
+    "source": "images/market/market-rodent-distortion.webp",
+    "sourceSha256": "9cb58ab807a10d181507bd92cda2497bce36182ac0a2d88bd12c0a3f213ed31e",
+    "method": "source-derived-40px-24color"
+  },
+  "market-bright-800-amp": {
+    "src": "images/pixel/market-bright-800-amp.png",
+    "source": "images/market/market-bright-800-amp.webp",
+    "sourceSha256": "abdfa84d3091667f03dd44cb9052b57f0116c8e2b9d133162d207cb274816b55",
+    "method": "source-derived-40px-24color"
+  },
+  "market-spearion-overdrive": {
+    "src": "images/pixel/market-spearion-overdrive.png",
+    "source": "images/market/market-spearion-overdrive.webp",
+    "sourceSha256": "9ce711493eeb2392e34157375f30ea7e70cb637d6be7af098ae7de5bbcfbdc66",
+    "method": "source-derived-40px-24color"
+  },
+  "market-sun-100-amp": {
+    "src": "images/pixel/market-sun-100-amp.png",
+    "source": "images/market/market-sun-100-amp.webp",
+    "sourceSha256": "786a1286a1ee0702266b36651e2088d2678d43e431d77855d80715dfd4000ee1",
+    "method": "source-derived-40px-24color"
+  },
+  "market-ubersonic-amp": {
+    "src": "images/pixel/market-ubersonic-amp.png",
+    "source": "images/market/market-ubersonic-amp.webp",
+    "sourceSha256": "84c197ff7c4e48bd744c2c5dc3677f0c85f87933b9e82b155b56c19cb5b27a8b",
+    "method": "source-derived-40px-24color"
+  },
+  "market-adt-doubler": {
+    "src": "images/pixel/market-adt-doubler.png",
+    "source": "images/market/market-adt-doubler.webp",
+    "sourceSha256": "6a6325b2c031a577487d2fff0f9dc1be4bf5bbc9a23b110faf597aea6c904a28",
+    "method": "source-derived-40px-24color"
+  },
+  "market-mrh159-brown-sound-amplifier": {
+    "src": "images/pixel/market-mrh159-brown-sound-amplifier.png",
+    "source": "images/market/market-mrh159-brown-sound-amplifier.webp",
+    "sourceSha256": "b5c44f7d84c6f0fbce9151e7f1767c864d7c4b10a2fdfd4e7aa2fb442536726e",
+    "method": "source-derived-40px-24color"
+  },
+  "market-everdream": {
+    "src": "images/pixel/market-everdream.png",
+    "source": "images/market/market-everdream.webp",
+    "sourceSha256": "a764f54b184f1879e13af122dc7857ebaeb6ae39da75bd41680700fca8e4cd4c",
+    "method": "source-derived-40px-24color"
+  },
+  "market-envelope-filter": {
+    "src": "images/pixel/market-envelope-filter.png",
+    "source": "images/market/market-envelope-filter.webp",
+    "sourceSha256": "81a1875db7a97a2d1abbbc4829203f488c64127b211c1e163b80d3d116900917",
+    "method": "source-derived-40px-24color"
+  },
+  "market-octaver": {
+    "src": "images/pixel/market-octaver.png",
+    "source": "images/market/market-octaver.webp",
+    "sourceSha256": "ae5b3544a4a1425892479269a5ed79b774411f432c9e3f6637a2b37f0b1d9f22",
+    "method": "source-derived-40px-24color"
+  },
+  "market-hold-it-infinite-sustain": {
+    "src": "images/pixel/market-hold-it-infinite-sustain.png",
+    "source": "images/market/market-hold-it-infinite-sustain.webp",
+    "sourceSha256": "6d341bfc3ea951c10f1beb1eec70de87172206c3efc63debd700a5bf0426704a",
+    "method": "source-derived-40px-24color"
+  },
+  "market-d-wool": {
+    "src": "images/pixel/market-d-wool.png",
+    "source": "images/market/market-d-wool.webp",
+    "sourceSha256": "bc5bd854af31c4daed3c4bc05226d77f439143e3d36b33e144442bb52757d79e",
+    "method": "source-derived-40px-24color"
+  },
+  "market-lihis-submarinade": {
+    "src": "images/pixel/market-lihis-submarinade.png",
+    "source": "images/market/market-lihis-submarinade.webp",
+    "sourceSha256": "afb7d3db1a8d59264b5335edd1438c14167e761aef21098de8f91b0de31ca853",
+    "method": "source-derived-40px-24color"
+  },
+  "market-cali-reverb": {
+    "src": "images/pixel/market-cali-reverb.png",
+    "source": "images/market/market-cali-reverb.webp",
+    "sourceSha256": "57235d41e2921201799063fab370cc0484e95faa4770383c413510746b6c2132",
+    "method": "source-derived-40px-24color"
+  },
+  "market-cognate-cursive": {
+    "src": "images/pixel/market-cognate-cursive.png",
+    "source": "images/market/market-cognate-cursive.webp",
+    "sourceSha256": "6cf6f13da5faa8da62a866abb323af28fbc80577232bb3fc36168058761e2af4",
+    "method": "source-derived-40px-24color"
+  },
+  "market-dinah": {
+    "src": "images/pixel/market-dinah.png",
+    "source": "images/market/market-dinah.webp",
+    "sourceSha256": "8f1be6869879ab366f94a94ed47878ab2048c9eb8187226dcb09f3e846c2c3b7",
+    "method": "source-derived-40px-24color"
+  },
+  "market-cognate-tuner": {
+    "src": "images/pixel/market-cognate-tuner.png",
+    "source": "images/market/market-cognate-tuner.webp",
+    "sourceSha256": "9b8abd29a74abfaa28a65a831c7693c0761277211c09cedbfcca80240325800c",
+    "method": "source-derived-40px-24color"
+  },
+  "market-jazz-chorus": {
+    "src": "images/pixel/market-jazz-chorus.png",
+    "source": "images/market/market-jazz-chorus.webp",
+    "sourceSha256": "9ed1caec6ee573ce143dd370eec9fd5532a00fae142acb806966d011d2c26d0d",
+    "method": "source-derived-40px-24color"
+  },
+  "market-shedpocket": {
+    "src": "images/pixel/market-shedpocket.png",
+    "source": "images/market/market-shedpocket.webp",
+    "sourceSha256": "541f7ed7848b3f5e220dbef9b15ff4e30ce3e7bd44e5fb17678bead01a7c1873",
+    "method": "source-derived-40px-24color"
+  },
+  "market-sound-check-auto-gain": {
+    "src": "images/pixel/market-sound-check-auto-gain.png",
+    "source": "images/market/market-sound-check-auto-gain.webp",
+    "sourceSha256": "bc7f1c4a540ad9fee8375817fb5cb8a5bc412d633157ae2671d20c71cba7c0ab",
+    "method": "source-derived-40px-24color"
+  },
+  "market-lonkero-granular-engine": {
+    "src": "images/pixel/market-lonkero-granular-engine.png",
+    "source": "images/market/market-lonkero-granular-engine.webp",
+    "sourceSha256": "992975565aa8ab19f41b269a2af88f67d8fa79235f3caa3d0dc83ca490b931cf",
+    "method": "source-derived-40px-24color"
+  },
+  "market-red-crown": {
+    "src": "images/pixel/market-red-crown.png",
+    "source": "images/market/market-red-crown.webp",
+    "sourceSha256": "ae4f3dbfee884ea9ddb5faab30030ac9e96466509e4dfdcc9c135165c95024f2",
+    "method": "source-derived-40px-24color"
+  },
+  "market-hivolt-103-custom": {
+    "src": "images/pixel/market-hivolt-103-custom.png",
+    "source": "images/market/market-hivolt-103-custom.webp",
+    "sourceSha256": "2495a6acd09fa3393b5c423691aa0149e4d6ca5f95fcf52e07aa9916934bf1c1",
+    "method": "source-derived-40px-24color"
+  },
+  "market-cognate-macro-synth": {
+    "src": "images/pixel/market-cognate-macro-synth.png",
+    "source": "images/market/market-cognate-macro-synth.webp",
+    "sourceSha256": "f0529f167f1b6893652d3097b7eb1cbbe0d9d1a36869dbb04ff264ec1960f79d",
+    "method": "source-derived-40px-24color"
+  },
+  "market-bst100-v2-super-overdrive": {
+    "src": "images/pixel/market-bst100-v2-super-overdrive.png",
+    "source": "images/market/market-bst100-v2-super-overdrive.webp",
+    "sourceSha256": "e599f9f38582541b12065a602b6ce9978529805e9e7278a7d38b17b4fdb5af08",
+    "method": "source-derived-40px-24color"
+  },
+  "market-br108": {
+    "src": "images/pixel/market-br108.png",
+    "source": "images/market/market-br108.webp",
+    "sourceSha256": "fe34225c54b9753e15eb9f87ce7053f6df7feff0a5bcddf761cdb20750389bc8",
+    "method": "source-derived-40px-24color"
+  },
+  "market-tropical-fuzz": {
+    "src": "images/pixel/market-tropical-fuzz.png",
+    "source": "images/market/market-tropical-fuzz.webp",
+    "sourceSha256": "8f16b87c1abfee6f1021777d71758d4720e9d34423e736252b2aaa96027adf3a",
+    "method": "source-derived-40px-24color"
+  },
+  "market-s-drive": {
+    "src": "images/pixel/market-s-drive.png",
+    "source": "images/market/market-s-drive.webp",
+    "sourceSha256": "a4d91cd9a298bbca48815df57184fbd0c0d19d163d89c3cd122f5c091d570364",
+    "method": "source-derived-40px-24color"
+  },
+  "market-atlas": {
+    "src": "images/pixel/market-atlas.png",
+    "source": "images/market/market-atlas.webp",
+    "sourceSha256": "ea9411a6de2e9bedc24492289c3e90ebefb70b84ec6c3dd418f046db0de819bc",
+    "method": "source-derived-40px-24color"
+  }
+}

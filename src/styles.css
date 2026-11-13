@@ -1788,3 +1788,5 @@ select {
     animation: none !important;
   }
 }
+
+.firmware-note { margin: 0.3rem 0; font-size: 0.8rem; font-weight: 650; color: #324739; }

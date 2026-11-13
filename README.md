@@ -2,12 +2,12 @@
 
 中文查阅网页：[打开图鉴](https://mozhang1.github.io/anagram-block-guide/)
 
-资料快照：2026-09-27，KosmOS 1.18.0、Darkglass Suite 6.10.0。
+最新核对：2026-11-13，KosmOS 1.19.2、Darkglass Suite 6.11.4。原 2026-09-27 清单快照保留。
 
-中文说明修订：2026-09-28。保留原清单与参数快照，未变更插件授权或设备设置。
+本次新增 Hi-Five 103、Pheral 91 Phaser、SWE Nordline 4×10 箱体 IR，以及 36 个 Marketplace 扩展，共 39 项。旧编号、收藏和预设保持不变。详见[固件核对](docs/firmware-20261113.md)及[商店核对](docs/marketplace-20261113.md)。
 
-- 121 个原厂清单条目（不同箱体／艺术家 IR 单独列出，Mono/Stereo 按官方清单合并）。
-- 97 个 Marketplace 扩展，含官方参数范围、默认值与原始选项。
+- 124 个原厂清单条目（不同箱体／艺术家 IR 单独列出，Mono/Stereo 按官方清单合并）。
+- 133 个 Marketplace 扩展，含官方参数范围、默认值与原始选项。
 - 15 个 Guitar Essentials 特别版参考条目，完整面板待核实，不代表普通设备自动解锁。
 - 中英文／旧名／旋钮／用途搜索；分类、来源、获取方式与资料完整度筛选。
 - 单块独立分享链接；复杂面板内搜索；可放大的真实单块图与商店图集。
@@ -17,7 +17,7 @@
 
 ## 红色图鉴界面
 
-2026-09-28 更新：左侧使用 233 张按原图批量生成的低色数像素缩略图，右侧保留未处理原图。原图、面板热点和旋钮说明集中在同一个区域；较长的说明、数值、选项和来源可展开查看。手机采用目录／详情两屏切换。
+左侧使用 272 张按参考图生成的低色数像素缩略图；右侧为相应参考图，新增商店图做了体积优化，不等于像素缩略图。原图、面板热点和旋钮说明集中在同一个区域；较长的说明、数值、选项和来源可展开查看。手机采用目录／详情两屏切换。
 
 收藏仅保存在当前浏览器，可筛选只看收藏；不上传或跨设备同步。方向键和 A／B 按键分别用于切换、查看和返回目录。编号由 `src/data/dex-numbers.json` 固定，未来新增条目应追加新编号，不重排已有编号。
 
@@ -42,10 +42,10 @@
 
 ## 资料依据与边界
 
-1. [官方 1.18.0 清单](https://www.darkglass.com/pages/anagram-manual)确定原厂收录范围。
+1. [官方单块清单](https://www.darkglass.com/en-gb/pages/anagram-manual)与 [Darkglass 固件日志](https://www.darkglass.com/products/darkglass-suite)用于复核原厂清单。
 2. [官方 Marketplace](https://marketplace.anagram.shop/)公开产品列表、作者、产品图片和价格快照。
-3. [MOD 官方插件服务](https://api.mod.audio/v2/lv2/plugins)提供 97 个扩展的 LV2 参数元数据。每个条目链接到具体版本的参数来源。
-4. 已安装的 Darkglass Suite 6.10.0 的单块图片及内置面板种子数据，辅助原厂图片与参数名称核对。
+3. [MOD 官方插件服务](https://api.mod.audio/v2/lv2/plugins)提供 133 个扩展的 LV2 参数元数据。每个条目链接到具体版本的参数来源。
+4. Darkglass Suite 6.10.0 原有图片与 6.11.4 新增外观，以及内置面板数据辅助核对原厂条目。
 5. [Anagram Answers](https://anagramanswers.com/categories/anagram-block-reference.18/)的面板记录辅助补齐原厂名称。**没有把该站标注为 ChatGPT 生成的原型介绍当作官方说明**，也没有把实体硬件的范围直接套到数字模型。原厂未验证数值不展示，来源明确标作社区。
 6. [Guitar Essentials](https://www.darkglass.com/pages/anagram-guitar-essentials)只支持特别版条目的名称与用途；尚未核实的面板留空说明。
 

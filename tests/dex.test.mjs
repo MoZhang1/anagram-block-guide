@@ -2,8 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import crypto from "node:crypto";
-import data from "../src/data/catalog.json" with { type: "json" };
-import pixels from "../src/data/pixel-manifest.json" with { type: "json" };
+import data from "../src/current-catalog.mjs";
+import oldPixels from "../src/data/pixel-manifest.json" with { type: "json" };
+import newPixels from "../src/data/pixel-nov2026.json" with { type: "json" };
+const pixels = {...oldPixels, ...newPixels};
 import {
   dexNumbers,
   adjacentBlock,
@@ -14,15 +16,15 @@ import {
 } from "../src/dex.mjs";
 
 test("stable dex numbers cover every catalog entry without collisions", () => {
-  assert.equal(dexNumbers.size, 233);
-  assert.equal(new Set(dexNumbers.values()).size, 233);
+  assert.equal(dexNumbers.size, 272);
+  assert.equal(new Set(dexNumbers.values()).size, 272);
   for (const block of data.blocks)
     assert.match(dexNumbers.get(block.id), /^\d{3}$/);
   assert.equal(dexNumbers.get("factory-harmonic-booster"), "001");
   assert.equal(dexNumbers.get("market-sonic-enhancer"), "194");
 });
-test("all 233 pixel sprites are small PNGs linked to unchanged original pictures", () => {
-  assert.equal(Object.keys(pixels).length, 233);
+test("all 272 pixel sprites are small PNGs linked to unchanged original pictures", () => {
+  assert.equal(Object.keys(pixels).length, 272);
   for (const block of data.blocks) {
     const sprite = pixels[block.id];
     assert.equal(sprite.source, block.images[0].src);

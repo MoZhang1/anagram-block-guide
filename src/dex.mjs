@@ -1,4 +1,4 @@
-import data from "./data/catalog.json" with { type: "json" };
+import data from "./current-catalog.mjs";
 import numbers from "./data/dex-numbers.json" with { type: "json" };
 
 // Persisted explicit IDs keep numbering stable when filters/order change.

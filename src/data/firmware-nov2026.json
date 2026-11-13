@@ -1,0 +1,507 @@
+{
+  "meta": {
+    "updated": "2026-11-13",
+    "firmware": "1.19.2",
+    "suite": "6.11.4",
+    "contentUpdated": "2026-11-13"
+  },
+  "blockChanges": {
+    "factory-tone-3000": {
+      "id": "factory-tone-3000",
+      "name": "Tone 3000",
+      "aliases": [
+        "Tone3000"
+      ],
+      "category": "工具与加载器",
+      "subCategory": "",
+      "origin": "原厂",
+      "cost": "随固件",
+      "vendor": "Darkglass Electronics",
+      "description": "加载 TONE3000 捕捉模型的入口，不是固定一种音色。先选 NAM 模型，再匹配输入输出；Full／Lite 的选择会影响资源占用与模型处理。",
+      "controls": [
+        {
+          "name": "NAM Capture",
+          "description": "选择下载／导入的神经网络捕捉音色。",
+          "evidence": "community",
+          "explanationBasis": "基础释义",
+          "panelRefs": []
+        },
+        {
+          "name": "Input",
+          "description": "进入处理器的输入电平。",
+          "evidence": "community",
+          "explanationBasis": "通用调节参考",
+          "panelRefs": [],
+          "adjustment": "提高会更强地推动后面的压缩、饱和或捕捉模型；降低可保留余量。用 Output 补偿响度。"
+        },
+        {
+          "name": "Output",
+          "description": "处理后的输出电平。",
+          "evidence": "community",
+          "adjustment": "与旁通配平响度；正增益更响，负增益更小。此处变响也会影响后面单块的输入。",
+          "explanationBasis": "通用调节参考",
+          "panelRefs": []
+        },
+        {
+          "name": "Size",
+          "description": "Full／Lite 模型处理模式，涉及计算资源与模型处理方式。",
+          "evidence": "community",
+          "explanationBasis": "基础释义",
+          "panelRefs": []
+        },
+        {
+          "name": "100Hz",
+          "description": "100Hz 频段增益。",
+          "evidence": "community",
+          "adjustment": "正值提升、负值削减，0 dB 中性。一次小幅调整一个频段，再与旁通比较。",
+          "explanationBasis": "通用调节参考",
+          "panelRefs": []
+        },
+        {
+          "name": "200Hz",
+          "description": "200Hz 频段增益。",
+          "evidence": "community",
+          "adjustment": "正值提升、负值削减，0 dB 中性。一次小幅调整一个频段，再与旁通比较。",
+          "explanationBasis": "通用调节参考",
+          "panelRefs": []
+        },
+        {
+          "name": "400Hz",
+          "description": "400Hz 频段增益。",
+          "evidence": "community",
+          "adjustment": "正值提升、负值削减，0 dB 中性。一次小幅调整一个频段，再与旁通比较。",
+          "explanationBasis": "通用调节参考",
+          "panelRefs": []
+        },
+        {
+          "name": "800Hz",
+          "description": "800Hz 频段增益。",
+          "evidence": "community",
+          "adjustment": "正值提升、负值削减，0 dB 中性。一次小幅调整一个频段，再与旁通比较。",
+          "explanationBasis": "通用调节参考",
+          "panelRefs": []
+        },
+        {
+          "name": "1.6kHz",
+          "description": "1.6kHz 频段增益。",
+          "evidence": "community",
+          "adjustment": "正值提升、负值削减，0 dB 中性。一次小幅调整一个频段，再与旁通比较。",
+          "explanationBasis": "通用调节参考",
+          "panelRefs": []
+        },
+        {
+          "name": "3.2kHz",
+          "description": "3.2kHz 频段增益。",
+          "evidence": "community",
+          "adjustment": "正值提升、负值削减，0 dB 中性。一次小幅调整一个频段，再与旁通比较。",
+          "explanationBasis": "通用调节参考",
+          "panelRefs": []
+        },
+        {
+          "name": "Blend",
+          "description": "调整 NAM 处理声和原始信号的比例。",
+          "evidence": "suite",
+          "explanationSource": "https://www.darkglass.com/products/anagram",
+          "explanationBasis": "Darkglass 1.18.1 更新说明",
+          "panelRefs": [],
+          "adjustment": "贝斯可先保留部分原声，再按需要提高处理声。"
+        },
+        {
+          "name": "EQ Position",
+          "description": "选择均衡相对于 NAM 捕捉处理的位置。",
+          "evidence": "suite",
+          "explanationSource": "https://www.darkglass.com/products/anagram",
+          "explanationBasis": "Darkglass 1.18.1 更新说明",
+          "panelRefs": [],
+          "adjustment": "处理前的均衡会改变送入模型的信号，处理后则调整已生成的音色。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/factory/factory-tone-3000.webp",
+          "caption": "Darkglass Suite 官方单块图"
+        }
+      ],
+      "sources": [
+        {
+          "label": "官方 1.18.0 清单",
+          "url": "https://www.darkglass.com/pages/anagram-manual"
+        },
+        {
+          "label": "社区面板记录（非官方）",
+          "url": "https://anagramanswers.com/threads/tone3000.620/"
+        },
+        {
+          "label": "Darkglass 1.18.1 更新说明",
+          "url": "https://www.darkglass.com/products/anagram"
+        }
+      ],
+      "evidence": "原厂面板参考",
+      "note": "原厂参数名参考 Suite 与社区面板记录；社区资料可能滞后。未把实体原型的刻度套用到数字单块，具体范围请以你的固件为准。 KosmOS 1.18.1 新增 Blend 与 EQ Position，移除原先每个预设最多三个神经加载器的限制；设备资源限制仍适用。",
+      "officialLabel": "Tone 3000"
+    },
+    "factory-return": {
+      "id": "factory-return",
+      "name": "Return",
+      "aliases": [],
+      "category": "工具与加载器",
+      "subCategory": "",
+      "origin": "原厂",
+      "cost": "随固件",
+      "vendor": "Darkglass Electronics",
+      "description": "把外部返回信号混入当前链路，可调整混合、输出与返回极性。外部设备需匹配发送与返回电平。",
+      "controls": [
+        {
+          "name": "Blend",
+          "description": "混合干声与效果声。效果比例越大，处理越明显；保留一些干声通常有利于维持贝斯音头与低频。",
+          "evidence": "community",
+          "explanationBasis": "基础释义",
+          "panelRefs": []
+        },
+        {
+          "name": "Output Level",
+          "description": "处理后的输出电平。",
+          "evidence": "community",
+          "adjustment": "与旁通配平响度；正增益更响，负增益更小。此处变响也会影响后面单块的输入。",
+          "explanationBasis": "通用调节参考",
+          "panelRefs": []
+        },
+        {
+          "name": "Return Polarity",
+          "description": "反转信号极性。",
+          "evidence": "community",
+          "adjustment": "在并行混合时比较两档，检查低频是否抵消；不用于修正路径时间差。",
+          "explanationBasis": "通用调节参考",
+          "panelRefs": []
+        }
+      ],
+      "images": [
+        {
+          "src": "images/factory/factory-return.webp",
+          "caption": "Darkglass Suite 官方单块图"
+        }
+      ],
+      "sources": [
+        {
+          "label": "官方 1.18.0 清单",
+          "url": "https://www.darkglass.com/pages/anagram-manual"
+        },
+        {
+          "label": "社区面板记录（非官方）",
+          "url": "https://anagramanswers.com/threads/return.26/"
+        },
+        {
+          "label": "Darkglass 1.19.1 修复说明",
+          "url": "https://www.darkglass.com/products/darkglass-suite"
+        }
+      ],
+      "evidence": "原厂面板参考",
+      "note": "原厂参数名参考 Suite 与社区面板记录；社区资料可能滞后。未把实体原型的刻度套用到数字单块，具体范围请以你的固件为准。 KosmOS 1.19.1 修复 Blend 的染色／相位问题；低于 100% 或旁通后经 Merge 合流的旧预设，更新后可能听起来不同。",
+      "officialLabel": "Return"
+    },
+    "factory-fx-loop": {
+      "id": "factory-fx-loop",
+      "name": "FX Loop",
+      "aliases": [],
+      "category": "工具与加载器",
+      "subCategory": "",
+      "origin": "原厂",
+      "cost": "随固件",
+      "vendor": "Darkglass Electronics",
+      "description": "把发送和返回合在一个效果环路单块里。可控制发送音量、回路混合与输出，把实体单块插入 Anagram 链路。",
+      "controls": [
+        {
+          "name": "Send Level",
+          "description": "送往外部设备的电平。",
+          "evidence": "community",
+          "explanationBasis": "通用调节参考",
+          "panelRefs": [],
+          "adjustment": "提高会更强地推动外部设备；过载时降低，避免把发送电平当成监听音量。"
+        },
+        {
+          "name": "Blend",
+          "description": "混合干声与效果声。效果比例越大，处理越明显；保留一些干声通常有利于维持贝斯音头与低频。",
+          "evidence": "community",
+          "explanationBasis": "基础释义",
+          "panelRefs": []
+        },
+        {
+          "name": "Output Level",
+          "description": "处理后的输出电平。",
+          "evidence": "community",
+          "adjustment": "与旁通配平响度；正增益更响，负增益更小。此处变响也会影响后面单块的输入。",
+          "explanationBasis": "通用调节参考",
+          "panelRefs": []
+        },
+        {
+          "name": "Return Polarity",
+          "description": "反转信号极性。",
+          "evidence": "community",
+          "adjustment": "在并行混合时比较两档，检查低频是否抵消；不用于修正路径时间差。",
+          "explanationBasis": "通用调节参考",
+          "panelRefs": []
+        }
+      ],
+      "images": [
+        {
+          "src": "images/factory/factory-fx-loop.webp",
+          "caption": "Darkglass Suite 官方单块图"
+        }
+      ],
+      "sources": [
+        {
+          "label": "官方 1.18.0 清单",
+          "url": "https://www.darkglass.com/pages/anagram-manual"
+        },
+        {
+          "label": "社区面板记录（非官方）",
+          "url": "https://anagramanswers.com/threads/fx-loop.25/"
+        },
+        {
+          "label": "Darkglass 1.19.1 修复说明",
+          "url": "https://www.darkglass.com/products/darkglass-suite"
+        }
+      ],
+      "evidence": "原厂面板参考",
+      "note": "原厂参数名参考 Suite 与社区面板记录；社区资料可能滞后。未把实体原型的刻度套用到数字单块，具体范围请以你的固件为准。 KosmOS 1.19.1 修复 Blend 的染色／相位问题；低于 100% 或旁通后经 Merge 合流的旧预设，更新后可能听起来不同。",
+      "officialLabel": "FX Loop"
+    }
+  },
+  "added": [
+    {
+      "id": "factory-hi-five-103",
+      "name": "Hi-Five 103",
+      "aliases": [
+        "Hi-Five 103 Tube Amplifier",
+        "HiFive 103",
+        "电子管音箱"
+      ],
+      "category": "音箱与前级",
+      "subCategory": "音箱",
+      "origin": "原厂",
+      "cost": "随固件",
+      "vendor": "Darkglass Electronics",
+      "description": "KosmOS 1.19.0 新增的电子管音箱模型。适合与箱体 IR 搭配，分别调整音箱音色与输出响度。",
+      "controls": [
+        {
+          "name": "Master",
+          "description": "主音量控制。",
+          "evidence": "community",
+          "explanationSource": "https://anagramanswers.com/threads/hi-five-103.807/",
+          "explanationBasis": "社区实机面板标签；中文调节为通用建议",
+          "panelRefs": [],
+          "adjustment": "先用较小幅度调节，再与旁通做等响比较。"
+        },
+        {
+          "name": "Gain",
+          "description": "调整进入模拟音箱的增益。",
+          "evidence": "community",
+          "explanationSource": "https://anagramanswers.com/threads/hi-five-103.807/",
+          "explanationBasis": "社区实机面板标签；中文调节为通用建议",
+          "panelRefs": [],
+          "adjustment": "先从较低增益试拨弦，再听音头和饱和度如何变化。"
+        },
+        {
+          "name": "Bass",
+          "description": "调整低频。",
+          "evidence": "community",
+          "explanationSource": "https://anagramanswers.com/threads/hi-five-103.807/",
+          "explanationBasis": "社区实机面板标签；中文调节为通用建议",
+          "panelRefs": [],
+          "adjustment": "和箱体一起听，先少量调节以免低频堆积。"
+        },
+        {
+          "name": "Middle",
+          "description": "调整中频。",
+          "evidence": "community",
+          "explanationSource": "https://anagramanswers.com/threads/hi-five-103.807/",
+          "explanationBasis": "社区实机面板标签；中文调节为通用建议",
+          "panelRefs": [],
+          "adjustment": "用乐队伴奏判断音符是否清楚。"
+        },
+        {
+          "name": "Treble",
+          "description": "调整高频。",
+          "evidence": "community",
+          "explanationSource": "https://anagramanswers.com/threads/hi-five-103.807/",
+          "explanationBasis": "社区实机面板标签；中文调节为通用建议",
+          "panelRefs": [],
+          "adjustment": "多听弦噪和拨弦边缘，别只按独奏音色决定。"
+        },
+        {
+          "name": "Presence",
+          "description": "调整临场感；数字模型作用频点未核。",
+          "evidence": "community",
+          "explanationSource": "https://anagramanswers.com/threads/hi-five-103.807/",
+          "explanationBasis": "社区实机面板标签；中文调节为通用建议",
+          "panelRefs": [],
+          "adjustment": "等响对比其与 Treble 的听感差别。"
+        },
+        {
+          "name": "Output Level",
+          "description": "调整单块输出电平。",
+          "evidence": "community",
+          "explanationSource": "https://anagramanswers.com/threads/hi-five-103.807/",
+          "explanationBasis": "社区实机面板标签；中文调节为通用建议",
+          "panelRefs": [],
+          "adjustment": "把开关前后的响度配平，再比较音色。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/factory/factory-hi-five-103.webp",
+          "caption": "Darkglass Suite 6.11.4 官方外观图（非参数面板）"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Darkglass 官方固件更新日志／Suite",
+          "url": "https://www.darkglass.com/products/darkglass-suite"
+        },
+        {
+          "label": "Darkglass 官方单块清单",
+          "url": "https://www.darkglass.com/en-gb/pages/anagram-manual"
+        },
+        {
+          "label": "社区面板记录（非官方，仅核对标签）",
+          "url": "https://anagramanswers.com/threads/hi-five-103.807/"
+        }
+      ],
+      "evidence": "官方清单与外观；参数来源逐项注明",
+      "note": "新增名称与类别由官方确认；旋钮标签参考社区记录，不采信社区推测的实体原型、数值刻度或默认值。",
+      "officialLabel": "Hi-Five 103",
+      "introducedFirmware": "1.19.0"
+    },
+    {
+      "id": "factory-pheral-91-phaser",
+      "name": "Pheral 91 Phaser",
+      "aliases": [
+        "Pheral 91",
+        "Phaser",
+        "相位器",
+        "相位调制"
+      ],
+      "category": "调制与移调",
+      "subCategory": "相位器",
+      "origin": "原厂",
+      "cost": "随固件",
+      "vendor": "Darkglass Electronics",
+      "description": "KosmOS 1.19.0 新增的相位器，让频谱随时间扫动。可从慢速入手，对比两种模式和旁通音色。",
+      "controls": [
+        {
+          "name": "Speed",
+          "description": "控制相位扫动速度。",
+          "evidence": "community",
+          "explanationSource": "https://anagramanswers.com/threads/pheral-91-phaser.806/",
+          "explanationBasis": "社区实机面板标签；中文调节为通用建议",
+          "panelRefs": [],
+          "adjustment": "先用慢速听清完整扫动，再按曲速调整。"
+        },
+        {
+          "name": "Mode",
+          "description": "切换 45／90 两种模式；算法级数未核。",
+          "evidence": "community",
+          "explanationSource": "https://anagramanswers.com/threads/pheral-91-phaser.806/",
+          "explanationBasis": "社区实机面板标签；中文调节为通用建议",
+          "panelRefs": [],
+          "adjustment": "用同一句贝斯线切换，听扫动强弱差异。"
+        },
+        {
+          "name": "Dialogue",
+          "description": "开关选项；内部作用未获官方公开说明。",
+          "evidence": "community",
+          "explanationSource": "https://anagramanswers.com/threads/pheral-91-phaser.806/",
+          "explanationBasis": "社区实机面板标签；中文调节为通用建议",
+          "panelRefs": [],
+          "adjustment": "等响 A/B 比较，不预设它等同任何实体踏板开关。"
+        },
+        {
+          "name": "Level",
+          "description": "控制单块输出电平。",
+          "evidence": "community",
+          "explanationSource": "https://anagramanswers.com/threads/pheral-91-phaser.806/",
+          "explanationBasis": "社区实机面板标签；中文调节为通用建议",
+          "panelRefs": [],
+          "adjustment": "与旁通配平，避免把更响误判为效果更强。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/factory/factory-pheral-91-phaser.webp",
+          "caption": "Darkglass Suite 6.11.4 官方外观图（非参数面板）"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Darkglass 官方固件更新日志／Suite",
+          "url": "https://www.darkglass.com/products/darkglass-suite"
+        },
+        {
+          "label": "Darkglass 官方单块清单",
+          "url": "https://www.darkglass.com/en-gb/pages/anagram-manual"
+        },
+        {
+          "label": "社区面板记录（非官方，仅核对标签）",
+          "url": "https://anagramanswers.com/threads/pheral-91-phaser.806/"
+        }
+      ],
+      "evidence": "官方清单与外观；参数来源逐项注明",
+      "note": "新增名称与类别由官方确认；旋钮标签参考社区记录。未将社区推测的实体原型、内部级数或数值当作官方结论。",
+      "officialLabel": "Pheral 91 Phaser",
+      "introducedFirmware": "1.19.0"
+    },
+    {
+      "id": "factory-swe-nordline-4x10",
+      "name": "SWE Nordline 4×10",
+      "aliases": [
+        "SWE Nordline 4x10",
+        "Nordline 410",
+        "贝斯箱体 IR"
+      ],
+      "category": "箱体",
+      "subCategory": "贝斯箱体 IR",
+      "origin": "原厂",
+      "cost": "随固件",
+      "vendor": "Darkglass Electronics",
+      "description": "KosmOS 1.19.0 新增的 4×10 贝斯箱体脉冲响应。用于搭配音箱模型，选择不同拾音型号和位置。",
+      "controls": [
+        {
+          "name": "Mic",
+          "description": "Suite IR 索引中的麦克风：Condenser 103、Condenser 414、Condenser 67、Dynamic 112、Dynamic 421、Dynamic 52、Dynamic 7。",
+          "evidence": "suite",
+          "explanationSource": "https://www.darkglass.com/products/darkglass-suite",
+          "explanationBasis": "Suite 6.11.4 IR 索引",
+          "panelRefs": []
+        },
+        {
+          "name": "Position",
+          "description": "Suite IR 索引中的位置：Cap On Axis、Cone On Axis、Edge On Axis、Cap Off Axis、Cone Off Axis、Edge Off Axis。",
+          "evidence": "suite",
+          "explanationSource": "https://www.darkglass.com/products/darkglass-suite",
+          "explanationBasis": "Suite 6.11.4 IR 索引",
+          "panelRefs": []
+        }
+      ],
+      "images": [
+        {
+          "src": "images/factory/factory-swe-nordline-4x10.webp",
+          "caption": "Darkglass Suite 6.11.4 官方外观图（非参数面板）"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Darkglass 官方固件更新日志／Suite",
+          "url": "https://www.darkglass.com/products/darkglass-suite"
+        },
+        {
+          "label": "Darkglass 官方单块清单",
+          "url": "https://www.darkglass.com/en-gb/pages/anagram-manual"
+        }
+      ],
+      "evidence": "官方清单与外观；参数来源逐项注明",
+      "note": "Suite 6.11.4 附带的 IR 索引确认了 42 个麦克风／位置组合。该条目属于箱体选择，不是独立 DSP 效果；不分发 IR 音频。",
+      "officialLabel": "SWE Nordline 4×10",
+      "introducedFirmware": "1.19.0"
+    }
+  ]
+}
