@@ -2,7 +2,7 @@
 
 中文查阅网页：[打开图鉴](https://mozhang1.github.io/anagram-block-guide/)
 
-最新核对：2026-11-13，KosmOS 1.19.2、Darkglass Suite 6.11.4。原 2026-09-27 清单快照保留。
+最新说明修订：2026-12-05，按 KosmOS 1.20.0 补 Wauwa 的 Intensity、Bypass Position 与 Pitch Bender 的 Dry Level，新增 [NAM 采集教程](https://mozhang1.github.io/anagram-block-guide/capture/)。旧参考图不标新旋钮；旧编号和收藏保持不变。清单与外观图仍沿用 2026-11-13（KosmOS 1.19.2、Darkglass Suite 6.11.4）核对记录；原 2026-09-27 快照保留。
 
 本次新增 Hi-Five 103、Pheral 91 Phaser、SWE Nordline 4×10 箱体 IR，以及 36 个 Marketplace 扩展，共 39 项。旧编号、收藏和预设保持不变。详见[固件核对](docs/firmware-20261113.md)及[商店核对](docs/marketplace-20261113.md)。
 

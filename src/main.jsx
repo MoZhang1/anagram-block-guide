@@ -316,9 +316,15 @@ function Detail({
                 : block.origin}
           </span>
         </div>
+        {block.controlsFirmware && <p className="firmware-note">KosmOS {block.controlsFirmware} 旋钮已补充 · 面板图为旧版参考</p>}
         {block.introducedFirmware && <p className="firmware-note">KosmOS {block.introducedFirmware} 新增</p>}
         <div className="dex-entry">{dexDescription(block)}</div>
         <PanelGuide block={block} />
+        {block.id === "factory-tone-3000" && (
+          <a className="capture-guide-link" href={import.meta.env.BASE_URL + "capture/"}>
+            NAM 采集教程：从 Create Capture 到 A/B 对比 <span aria-hidden="true">↗</span>
+          </a>
+        )}
         <details className="provenance">
           <summary>资料与版本</summary>
           <div className="technical-copy">
@@ -392,7 +398,7 @@ function About({ close }) {
         <p>
           截至 {data.updated}，共 {countByOrigin("原厂")} 个原厂条目、{countByOrigin("Marketplace")} 个 Marketplace 扩展与 {countByOrigin("Guitar Essentials")} 个
           Guitar Essentials 特别版参考条目。不同箱体／艺术家 IR
-          分别计数；条目数不等于独立算法数，也不代表全部已解锁。最新核对固件为 KosmOS {data.firmware}，外观图取自 Suite {data.suite} 及官方商店。
+          分别计数；条目数不等于独立算法数，也不代表全部已解锁。新增参数已核到 KosmOS {data.firmware}，原清单与外观图仍沿用 Suite {data.suite} 及官方商店资料。
         </p>
         <p>
           中文介绍与调节建议是辅助参考，不是厂商认证译本或实机试听结论。资料、范围及版本差异在各单块的“资料与版本”中保留；未核实的参数不猜测。
@@ -625,6 +631,9 @@ function App() {
             </a>
           </header>
           <SectionTabs view={state.view} change={changeSection} />
+          <a className="capture-guide-link" href={import.meta.env.BASE_URL + "capture/"}>
+            <span>NAM 采集教程</span><span aria-hidden="true">↗</span>
+          </a>
           {isPresets ? <PresetDirectory state={state} update={update} items={filteredPresets} selected={selected} choose={choose} searchRef={searchRef} /> : <Directory
             state={state}
             update={update}

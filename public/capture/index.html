@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Anagram KosmOS 1.20.0 中文 NAM 采集指南：选设备、检查电平、用 Darkglass Suite 训练并等响度 A/B。">
+<title>NAM 采集教程 · Anagram 单块图鉴</title>
+<link rel="stylesheet" href="./capture.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到教程</a>
+<header class="bar"><a href="../">← 返回 Anagram 单块图鉴</a><span>KosmOS 1.20.0</span></header>
+<main id="main">
+<section class="hero">
+ <p class="eyebrow">ANAGRAM FIELD GUIDE · 01</p>
+ <h1>把你的单块<br>做成 NAM 模型</h1>
+ <p>从设备上的 <b>Create Capture</b> 开始，用 Darkglass Suite 训练，再回到 Anagram 与原设备等响度对比。第一次建议选一块过载单块，固定一组旋钮，先把流程走通。</p>
+ <ol class="flow" aria-label="采集流程"><li>01 采集</li><li>02 训练</li><li>03 试听</li><li>04 保存</li></ol>
+</section>
+<aside class="warning" aria-label="安全提示"><b>先检查接线和监听音量</b><p>校准与采集信号可能很响。先降低监听音量，接线以 Anagram 针对所选设备显示的图为准。采集音箱头时，扬声器输出必须接适配的音箱或负载箱，不能直接接 Anagram Return。</p></aside>
+<section aria-label="操作步骤" class="steps">
+<article><span>01 / CAPTURE</span><h2>在设备上采集</h2><p>将 Anagram 升级至 1.20.0，电脑安装支持采集的 Darkglass Suite，并在 Suite 登录 TONE3000。打开设备右上角菜单，进入 <b>Create Capture</b>。按类别和屏幕图接线，按提示调回送电平，避开削波后开始采集。</p></article>
+<article><span>02 / TRAIN</span><h2>在 Suite 里训练</h2><p>采集完成后，用 USB-C 连接电脑，按 Suite 提示命名、选择音色包并开始训练。把设备名、旋钮位置记在名称或备注里，之后更容易复现和比较。</p></article>
+<article><span>03 / LISTEN</span><h2>先配平音量，再做 A/B</h2><p>保留原设备的连接。用 <b>Model Level</b> 把模型和原设备调到相近响度，踩脚钉 A 切换。用同一句乐句轻弹、重弹各一遍，分别听音头、低频和饱和度，别把更响误当成更接近。</p></article>
+<article><span>04 / SAVE</span><h2>保存到对应加载器</h2><p>想从 <b>TONE3000</b> 单块加载，保存为 <b>Tone Pack</b>；想用 Neural Amp／Pedal／Misc Loader，保存为 <b>NAM File</b>。也可以两种都保存。模型对应采集时的一组设置，想比较另一档增益，单独再采一版。</p></article>
+</section>
+<nav class="related" aria-label="图鉴相关条目">
+<a href="../#block=factory-tone-3000">TONE3000 单块 →</a>
+<a href="../#block=factory-wauwa">Wauwa 新旋钮 →</a>
+<a href="../#block=factory-pitch-bender">Pitch Bender 新旋钮 →</a>
+</nav>
+<footer><p>中文操作参考，不是实机测试报告。图鉴页面不连接硬件、不会上传采集文件。</p><p>资料：<a href="https://www.darkglass.com/products/darkglass-suite">Darkglass 固件日志</a> · <a href="https://www.tone3000.com/blog/darkglass-anagram-nam-capture">TONE3000 官方图解与演示</a></p></footer>
+</main>
+</body>
+</html>

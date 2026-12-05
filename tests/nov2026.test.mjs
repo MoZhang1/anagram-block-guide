@@ -8,7 +8,7 @@ import market from '../src/data/marketplace-nov2026.json' with {type:'json'};
 import {dexNumbers} from '../src/dex.mjs';
 import {filterBlocks} from '../src/catalog.mjs';
 test('November releases preserve the base and append exactly 39 verified distinct entries',()=>{
- assert.equal(updated.firmware,'1.19.2');
+ assert.equal(fw.meta.firmware,'1.19.2');
  assert.equal(updated.suite,'6.11.4');
  assert.equal(market.length,36);
  assert.equal(fw.added.length,3);
