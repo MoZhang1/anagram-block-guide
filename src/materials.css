@@ -1,0 +1,265 @@
+/* Surface maps are baked once by scripts/build-materials.py. Only the
+   first background layer is blended, leaving printed text unaffected. */
+:root {
+  --etch: url("./materials/etch.png") 0 0 / 216px 216px;
+  --rubber: url("./materials/etch.png") 0 0 / 170px 170px;
+  --steel: linear-gradient(90deg,#171718,#57595b 8%,#afb0af 19%,#e4e2da 26%,
+    #a4a4a2 35%,#666a6f 54%,#33363c 71%,#141519 88%,#4e525a 98%,#171419);
+  --well: 0 0 0 2px #260a0c, -1px -1px 2px 3px #580911, 0 2px 1px 3px #ffb39b80;
+  background:#141518;
+}
+body {
+  background:url("./materials/ash.png") center / 690px 690px,
+    radial-gradient(ellipse at 26% 4%,#585551,#353638 37%,#202227 71%,#0c0e13);
+  background-blend-mode:multiply;
+}
+.cover-back {
+  background:var(--etch),linear-gradient(94deg,#52121a,#92242a 12%,#761119 67%,#31080f);
+  background-blend-mode:overlay;
+  box-shadow:inset 0 -2px 2px #19090a,inset -2px -5px 4px #330709a6,
+    2px 4px 4px #090202e0,6px 11px 13px #090507d4,21px 29px 26px -6px #040206d9,
+    42px 58px 61px -12px #030204ab;
+}
+.pokedex::before {
+  box-shadow:2px 9px 7px #050304e0,11px 18px 18px #060307bf,23px 34px 44px #050508a8;
+}
+.shell,.cover-face {
+  --spill:radial-gradient(ellipse 99% 70% at 7% 1%,#ffddc958,#ffb59214 49%,transparent 80%);
+  --occlusion:linear-gradient(90deg,transparent 90%,#35050b60);
+  --resin:linear-gradient(124deg,#d13530,#c82024 49%,#ab101e 80%,#870f19);
+  background:var(--etch),var(--occlusion),var(--spill),var(--resin);
+  background-blend-mode:overlay,normal,normal,normal;
+  border-color:#490c12;
+  box-shadow:inset 0 1px 1px #ffdbbc99,inset 2px 3px 4px #ffc6ac66,
+    inset 6px 8px 9px -4px #ff987840,inset -1px -2px 1px #270409,
+    inset -3px -10px 3px #550710,inset -7px -15px 6px -1px #610814a6,
+    inset -12px -21px 19px -5px #62081845;
+}
+.right-shell {
+  --occlusion:linear-gradient(90deg,#330209b3,#43020a44 3%,transparent 9%);
+  --spill:radial-gradient(ellipse at 3% -10%,#ffd7b632,transparent 65%);
+  --resin:linear-gradient(125deg,#c32226,#b51b22 52%,#8a101a);
+}
+.cover-face {
+  --occlusion:linear-gradient(90deg,#58091142,transparent 6%);
+  --spill:radial-gradient(ellipse 82% 60% at 11% 9%,#ffe0c857,#ffcfab17 56%,transparent);
+  box-shadow:inset 0 1px 1px #ffe4caad,inset 2px 4px 5px #ffceb161,
+    inset 6px 9px 10px -5px #ff967a59,inset -1px -1px 2px #490910,
+    inset -4px -5px 5px #680a12b3,inset -9px -11px 13px #6306184d,
+    0 2px 1px #2a070a,1px 4px 2px #260306,2px 6px 1px #ac2025;
+}
+.left-shell::after,.cover-face::after {
+  border-color:#65121a80;
+  box-shadow:0 1px 1px #ffb29a66,inset 1px 1px 1px #38020540;
+}
+.left-shell::before {
+  --cut:28px;
+  background:linear-gradient(135deg,#ffb69e var(--cut),transparent calc(var(--cut) + 7px)) left top/60px 60px no-repeat,
+    linear-gradient(45deg,#49060e calc(var(--cut) + 3px),transparent calc(var(--cut) + 14px)) left bottom/65px 65px no-repeat;
+}
+@media(max-width:760px) {
+  .left-shell::before {--cut:17px}
+  .right-shell::after {background:none}
+}
+@media(min-width:761px) {
+  .right-shell::after {
+    background:linear-gradient(-45deg,#4d060e 29px,transparent 41px) right bottom/65px 65px no-repeat,
+      linear-gradient(#ffd7bd91,transparent 6px) right 27px / 22% 8px no-repeat;
+  }
+}
+.cover-seam,.header-seam {background:#45060dc9}
+.cover-seam::after,.header-seam::after {background:#ffb69894}
+.cover-name,.brand {color:#f4e9d2;text-shadow:0 1px 1px #5b0e1599}
+.cover-name h1,.brand strong {
+  background:var(--etch),linear-gradient(110deg,#fff5df,#e2d5c0);
+  background-blend-mode:soft-light;
+  -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none;
+  filter:drop-shadow(.4px .9px .45px #57081099);
+}
+.wave-mark i {
+  background:#8b1518;box-shadow:inset 1px 2px 2px #4c090dae,0 1px 1px #ffc3a393;
+}
+.cover-ridge {background:#71071291;box-shadow:0 1px #ffb29769}
+.model-stamp,.cover-count,.case-footer,.legends,.case-legend,.hardware-key {
+  color:#ffedd9;text-shadow:0 1px 1px #44030b9c;
+}
+.model-stamp {color:#f2c9b3}
+.legends a.capture-guide-link {color:inherit}
+
+/* Two-piece hinge. The pivot shows through the clearance above and
+   below each metal knuckle. The end caps stay within the original profile. */
+.hinge,.cover-spine {
+  background:var(--etch),linear-gradient(90deg,#3b090e,#9f1920 8%,#df433d 22%,
+    #e66757 29%,#d74439 41%,#ab151e 62%,#660810 80%,#42070c 92%,#7a151c);
+  background-blend-mode:overlay;
+  border-color:#31080a;
+  box-shadow:inset 0 2px 2px #ffa98c99,inset 0 -6px 5px #310509,
+    1px 4px 3px #210309b3,4px 8px 12px #320409a6,-2px 1px 3px #42060a9c;
+}
+.hinge::before,.cover-spine::before {
+  content:"";position:absolute;inset:-4px 24% auto;height:6px;z-index:-1;
+  background:var(--steel);border-radius:40%;border:1px solid #20161a;
+  box-shadow:inset 0 1px 1px #f9eadba8,0 2px 2px #1d0305;
+}
+.hinge i,.cover-spine i {
+  border-radius:4px;border-block:2px solid #170c0e;
+  background:var(--rubber),repeating-linear-gradient(#f0e7da0d 0 1px,#0e090d10 1px 2px,transparent 2px 4px),var(--steel);
+  background-blend-mode:soft-light,normal,normal;
+  box-shadow:inset 0 2px 1px #fff8,inset 0 -3px 2px #08080a91,
+    0 6px 0 -1px #1a0b0d,0 -5px 0 -1px #250d0e,1px 8px 4px #310407ab;
+}
+.hinge i::before,.cover-spine i::before,.hinge i::after,.cover-spine i::after {
+  content:"";position:absolute;inset:auto 17% -7px;height:5px;border:none;
+  background:var(--steel);box-shadow:inset 0 2px 2px #090506bc;
+}
+.hinge i::before,.cover-spine i::before {top:-6px;bottom:auto;height:4px}
+.hinge i:nth-child(even),.cover-spine i:nth-child(even) {
+  background:var(--etch),linear-gradient(90deg,#41060d,#a31d20 10%,#e36253 29%,#be2226 53%,#4d080c 90%,#76141c);
+  background-blend-mode:overlay,normal;
+}
+
+/* Turned aluminium retaining ring, black compression seal and convex optic. */
+.sensor,.cover-sensor.sensor {
+  border-color:#302f32;
+  background:repeating-radial-gradient(circle,#fff2 0 .45px,#14171e21 .55px .9px,transparent 1px 1.6px),
+    conic-gradient(from 132deg,#34373b,#bcbabc 12%,#696865 21%,#faf5e8 34%,
+      #92959b 43%,#d9d7d0 56%,#676d74 71%,#bebcb5 82%,#34373b);
+  box-shadow:inset 1px 1px 1px #fff9,inset -1px -2px 2px #252831a6,
+    0 2px 0 #363538,0 3px 1px 1px #151418,0 0 1px 3px #5c0a11,
+    1px 4px 1px 3px #690911,4px 6px 6px #45040cbb,8px 12px 12px #48030a69;
+}
+.sensor::before {
+  content:"";position:absolute;inset:4%;border-radius:50%;pointer-events:none;
+  border:1px solid #24252970;box-shadow:inset 0 1px 1px #fff8;
+}
+.sensor i {
+  background:#062348 url("./materials/optic.png") center / cover no-repeat;
+  border:2px solid #090d12;
+  box-shadow:0 1px 1px #fff9,0 -1px 1px #272a30,0 0 0 1px #171c21,
+    inset 1px 2px 3px #01040b9c;
+}
+.sensor i::before,.sensor i::after {content:none}
+.device-header .indicator-lights i,.cover-lights.indicator-lights i {
+  border-color:#230a0b;
+  background:radial-gradient(ellipse 24% 16% at 31% 25%,#fffdf5 15%,#fffc 48%,transparent 89%),
+    radial-gradient(ellipse at 63% 80%,var(--led),var(--rim) 60%,#220f13 92%);
+  box-shadow:inset 1px 1px 1px #ffffff68,inset -1px -2px 2px #0d050880,
+    0 0 0 1px #43060a,0 2px 1px 1px #ffb59788,2px 4px 3px #43030b96;
+}
+.cover-lights.indicator-lights i:first-child,
+[data-focus=list] .device-header .indicator-lights i:first-child,
+[data-focus=detail] .device-header .indicator-lights i:last-child,
+[data-focus=compare] .device-header .indicator-lights i:nth-child(2),
+[data-key] .device-header .indicator-lights i:nth-child(2) {
+  filter:brightness(1.16);
+  box-shadow:inset 0 0 3px #fff9,inset 0 -4px 6px var(--led),0 0 0 1px #390509,
+    0 2px 1px 1px #ffb5978a,0 0 10px -1px var(--led);
+}
+
+/* A milled counterbore. Keep the credits button's expanded hit area. */
+.case-screw,.cover-screw {
+  transform:none;color:transparent;border:1px solid #4a070b;
+  background:#280809;
+  box-shadow:inset 2px 3px 3px #0c0505,0 -1px 1px 1px #60090c,
+    1px 1px 1px 1px #ffb9a381,2px 3px 4px #40030863;
+}
+.case-screw::after,.cover-screw::after {
+  content:"";position:absolute;inset:7%;border-radius:50%;
+  background:url("./materials/fastener.svg") center/contain no-repeat;
+  box-shadow:1px 2px 2px #090404;
+}
+.case-screw:hover::after {filter:brightness(1.3)}
+.speaker i,.cover-vents i {
+  background:radial-gradient(#4b3d3d .6px,transparent .9px) 0 0 / 3px 3px,#170b0d;
+  box-shadow:inset 1px 2px 2px #0d0204,inset 0 -1px 1px #660912,0 1px 1px #ffb29794;
+}
+.footer-vents {
+  background:repeating-linear-gradient(#310408 0 2px,#690c13 3px,#ffb29788 4px,transparent 5px 9px);
+}
+
+/* Short-throw latch and silicone membranes. Key faces travel independently
+   of the silkscreen legends. */
+.cover-open {
+  background:var(--rubber),linear-gradient(155deg,#ffda7b,#efaf37 76%,#d99528);
+  background-blend-mode:soft-light;
+  color:#342016;text-shadow:0 1px #ffecac75;
+  box-shadow:inset 1px 2px 2px #fff9cc8f,inset -1px -2px 2px #a5592091,
+    0 2px #ab5b16,0 4px 1px #703211,0 2px 0 5px #220808,
+    0 0 2px 6px #680910,0 3px 1px 6px #ffb19591,4px 10px 10px #480508ac;
+}
+.cover-open:active,.cover-opening .cover-open {
+  box-shadow:inset 1px 3px 4px #803c18aa,0 -2px 1px 5px #290609,0 0 1px 6px #ffa58c88;
+}
+.cover-open::after {
+  background:repeating-linear-gradient(90deg,#83441199 0 1px,#fff5c2a8 1px 2px,transparent 3px 5px);
+}
+.dex-close,.pokedex .section-tabs button,.dpad button,.hardware-key i {
+  background:var(--rubber),linear-gradient(145deg,#494a49,#323336 62%,#28292c);
+  background-blend-mode:soft-light;
+  color:#f2ecdd;
+  text-shadow:0 1px 1px #101013;
+  box-shadow:inset 1px 1px 2px #ffffff47,inset -1px -2px 2px #0b0b0cc9,
+    0 2px 1px #0e0d10,1px 3px 3px #150607cc;
+}
+.dex-close {box-shadow:inset 1px 1px 2px #fff4,0 2px #101013,var(--well)}
+.dex-close:hover {background-color:#424245;filter:brightness(1.18)}
+.dex-close:active {box-shadow:inset 1px 2px 2px #07070a,var(--well)}
+.pokedex .section-tabs {
+  background:#1a0d0f;
+  box-shadow:inset 1px 2px 3px #080505,0 -1px 2px #700811,0 1px 1px #ffb69b9c;
+}
+.pokedex .section-tabs button[aria-pressed=true] {
+  background:var(--rubber),#222225;
+  box-shadow:inset 1px 3px 4px #09090b,0 1px 1px #545052;
+}
+.dpad {
+  filter:drop-shadow(0 -1px 1px #3d060b) drop-shadow(0 3px #131011)
+    drop-shadow(0 2px 1px #250509) drop-shadow(1px 1px .5px #ffc5a37a)
+    drop-shadow(3px 5px 4px #4603089c);
+}
+.dpad button {
+  border-color:#181719;
+  box-shadow:inset 1px 1px 2px #ffffff38,inset -1px -2px 2px #111114b8;
+}
+.dpad::before {
+  content:"";position:absolute;inset:-3px;z-index:-1;pointer-events:none;
+  background:#1a0b0c;
+  clip-path:polygon(32% 0,68% 0,68% 32%,100% 32%,100% 68%,68% 68%,68% 100%,32% 100%,32% 68%,0 68%,0 32%,32% 32%);
+}
+.dpad svg {stroke:#d6d3c9;filter:drop-shadow(0 1px 1px #09090a)}
+.dpad i {
+  background:var(--rubber),radial-gradient(circle at 52% 55%,#424244,#242427 40%,#151518 46%,#545457 51%,#323336 56%);
+  background-blend-mode:soft-light;
+}
+.dpad button:is(:active,[data-down=true]) svg {stroke:#ffdd75}
+.hardware-key i {
+  border-color:#161517;
+  background:var(--rubber),radial-gradient(ellipse at 35% 22%,#4a4a4a,#303033 73%,#252427);
+  box-shadow:inset 1px 2px 2px #ffffff42,inset -1px -2px 3px #121114ba,
+    0 3px 1px #151417,0 2px 0 5px #20090b,0 0 2px 6px #640c12,
+    0 3px 1px 6px #ffbe9b87,4px 9px 8px #51050bc7;
+}
+.hardware-key:is(:active,[data-down=true]) i {
+  box-shadow:inset 1px 3px 4px #111114,0 -2px 1px 5px #270708,0 0 1px 6px #ffa58c88;
+}
+
+/* Recessed display glass. Confine high-contrast reflections to the rim.
+   Existing power-on animation retains its own scan layer. */
+.lcd {
+  --gasket:#202323;
+  background:linear-gradient(123deg,#deecd0,#ccdfc0 64%,#c1d6ba);
+  box-shadow:inset 2px 4px 6px #28362554,inset -1px -1px 1px #f8ffea9c,
+    0 1px 0 1px #686d6b,0 2px 1px 3px #353636,0 0 0 5px #101113,
+    0 -2px 2px 7px #570810,0 2px 1px 7px #ffad9385;
+}
+.lcd::after {
+  background:linear-gradient(118deg,#f6fffb1a,transparent 17%,#fff1 27%,transparent 27.5%,transparent 85%,#a9e2ff0d),
+    repeating-linear-gradient(#14342706 0 1px,transparent 1px 3px);
+  box-shadow:inset 1px 1px 1px #ffffff6b,inset 2px 4px 5px #111f1c29;
+}
+
+@media(forced-colors:active) {
+  .cover-name h1,.brand strong {color:CanvasText;filter:none}
+  .case-screw {color:ButtonText}
+  .case-screw::after {display:none}
+}

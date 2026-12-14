@@ -41,6 +41,7 @@ import "./styles.css";
 import { DeviceKeys } from "./Keys.jsx";
 import { stepBank, mapKey } from "./hardware.mjs";
 import "./instrument.css";
+import "./materials.css";
 
 const assetUrl = (path) => import.meta.env.BASE_URL + path;
 const {state: initial, pair: initialPair} = readScreen(location.hash);
@@ -444,9 +445,10 @@ function App() {
   useEffect(() => {
     if (phase !== "open" && phase !== "closed") return;
     if (focusAfterTransition.current) {
-      (phase === "open" ? closeButtonRef : coverButtonRef).current?.focus({
-        preventScroll: true,
-      });
+      const origin = phase === 'closed' ? coverButtonRef.current :
+        document.querySelector('.ab input[type=search], .ab .detail-scroll, .pokedex:not(.show-detail) .dex-row.selected, .show-detail .block-title');
+      if (origin?.matches('.block-title')) origin.tabIndex = -1;
+      (origin || closeButtonRef.current)?.focus({preventScroll:true});
       focusAfterTransition.current = false;
     }
   }, [phase]);
@@ -523,6 +525,7 @@ function App() {
       focusDetail();
       return;
     }
+    if (mobileDetail) document.querySelector('.right-shell .detail-scroll')?.scrollTo({top:0, behavior:'instant'});
     if (!mobileDetail && (state.query || onlyFavorites)) {
       update({ query: "" });
       setOnlyFavorites(false);
@@ -626,11 +629,11 @@ function App() {
         return;
       }
       if (e.metaKey || e.altKey || e.ctrlKey) return;
-      const target = e.target;
+      const target = e.target instanceof Element ? e.target : document.body;
       const action = mapKey(e.key, {
         search: target === search, comparison: !!pair,
         typing: !!target.closest('input,select,textarea,[contenteditable]'),
-        native: !!target.closest('button,summary,a'),
+        native: !!target.closest('button,summary,a') && !target.closest('.dex-row'),
       });
       if (!action) return;
       e.preventDefault();

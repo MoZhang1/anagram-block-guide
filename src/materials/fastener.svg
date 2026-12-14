@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="bevel" x2=".68" y2=".94">
+      <stop stop-color="#f0eee4"/><stop offset=".33" stop-color="#808180"/>
+      <stop offset=".72" stop-color="#252629"/><stop offset="1" stop-color="#0a0a0b"/>
+    </linearGradient>
+    <radialGradient id="crown" cx=".27" cy=".16" r=".9">
+      <stop stop-color="#d6d5ca"/><stop offset=".36" stop-color="#8b8f90"/>
+      <stop offset=".73" stop-color="#4d5358"/><stop offset=".94" stop-color="#363538"/>
+      <stop offset="1" stop-color="#727478"/>
+    </radialGradient>
+    <path id="drive" d="M35 16h10l-1 14 6 6 14-1v10l-14-1-6 6 1 14H35l1-14-6-6-14 1V35l14 1 6-6Z"/>
+  </defs>
+  <circle cx="40" cy="40" r="39" fill="url(#bevel)"/>
+  <circle cx="40" cy="40" r="34" fill="url(#crown)"/>
+  <g transform="rotate(22 40 40)">
+    <use href="#drive" y="2" fill="#e0e1db" opacity=".7"/>
+    <use href="#drive" fill="#0c0d10"/>
+    <path d="M35 16h10l-3 9h-5ZM16 35v10l9-3v-5Z" fill="#323438"/>
+    <path d="M35 64h10l-3-9h-5ZM64 35v10l-9-3v-5Z" fill="#5e6061"/>
+  </g>
+</svg>
