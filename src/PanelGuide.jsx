@@ -158,7 +158,8 @@ function ParameterCard({ control: c, index, blockId, selected, onLocate }) {
   );
 }
 
-export function PanelGuide({ block }) {
+export function PanelGuide({ block, pixel }) {
+  const [pixelMode, setPixelMode] = useState(false);
   const [imageIndex, setImageIndex] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [query, setQuery] = useState("");
@@ -183,11 +184,12 @@ export function PanelGuide({ block }) {
       c.panelRefs.find((r) => r.imageIndex === imageIndex) ||
       c.panelRefs.find((r) => r.imageIndex > 0) ||
       c.panelRefs[0];
+    setPixelMode(false);
     setImageIndex(target.imageIndex);
     setSelectedIndex(index);
     if (innerWidth < 760)
       photoRef.current?.scrollIntoView({
-        behavior: "smooth",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
         block: "nearest",
       });
   }
@@ -200,10 +202,11 @@ export function PanelGuide({ block }) {
         <figure className="reference-photo" ref={photoRef}>
           <div className="panel-image">
             <img
-              src={imgUrl(image.src)}
-              alt={block.name + " — " + image.caption}
+              src={imgUrl(pixelMode ? pixel : image.src)}
+              style={pixelMode ? {imageRendering:"pixelated"} : undefined}
+              alt={block.name + " — " + (pixelMode ? "像素图" : image.caption)}
             />
-            {markers.map((m) => (
+            {!pixelMode && markers.map((m) => (
               <button
                 key={m.controlIndex}
                 className={
@@ -226,10 +229,13 @@ export function PanelGuide({ block }) {
             ))}
           </div>
           <figcaption>
-            {imageIndex === 0 ? "原始单块图" : image.caption}
+            <button className="image-mode" aria-pressed={pixelMode} onClick={()=>setPixelMode(!pixelMode)}>
+              {pixelMode ? "切回官方原图" : "切换像素图"}
+            </button>
+            {!pixelMode && imageIndex > 0 && image.caption}
           </figcaption>
           <div className="image-tools">
-            {block.images.length > 1 && (
+            {!pixelMode && block.images.length > 1 && (
               <>
                 <button
                   aria-label="上一张图片"
@@ -273,6 +279,7 @@ export function PanelGuide({ block }) {
               aria-label="搜索本单块参数"
               placeholder="搜索本单块参数"
               value={query}
+              onKeyDown={e=>{if(e.key==="Escape" && query && !e.nativeEvent.isComposing){e.stopPropagation(); setQuery("");}}}
               onChange={(e) => setQuery(e.target.value)}
             />
           )}

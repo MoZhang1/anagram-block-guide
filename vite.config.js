@@ -1,5 +1,6 @@
 import {defineConfig} from 'vite';
 export default defineConfig({
+  cacheDir: '.vite-local',
   base: '/anagram-block-guide/',
   build: {
     chunkSizeWarningLimit: 900,

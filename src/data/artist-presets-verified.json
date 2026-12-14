@@ -1,0 +1,441 @@
+{
+  "source": "https://marketplace.anagram.shop/",
+  "updated": "2026-12-14",
+  "packs": [
+    {
+      "id": "222",
+      "title": "Chino Vargas: Synth Bass Pack",
+      "artist": "Chino Vargas",
+      "instrument": "Bass",
+      "source": "https://marketplace.anagram.shop/learn-more/222",
+      "summary": "把电贝斯变成温暖、下潜深的模拟合成贝斯，适合 Funk、Disco、Pop 和 R&B，也能尝试电子质感。",
+      "presets": [],
+      "totalPresets": null,
+      "detailStatus": "pack-only"
+    },
+    {
+      "id": "223",
+      "title": "Stephen Lane: Hip Hop & RNB Bass Pack",
+      "artist": "Stephen Lane",
+      "instrument": "Bass",
+      "source": "https://marketplace.anagram.shop/learn-more/223",
+      "summary": "从干净的现代次低频到厚重合成器主音，同时有铜管风格、合成贝斯和八度音色。",
+      "presets": [],
+      "totalPresets": null,
+      "detailStatus": "pack-only"
+    },
+    {
+      "id": "224",
+      "title": "Erik’s Swedish Bass Attack",
+      "artist": "Erik Arko",
+      "instrument": "Bass",
+      "source": "https://marketplace.anagram.shop/learn-more/224",
+      "summary": "从粗粝的老派硬摇滚到带合成器质感的流行金属，也留有干净、柔和的声音。作者建议用平卷弦 P 型贝斯试老派音色。",
+      "presets": [],
+      "totalPresets": null,
+      "detailStatus": "pack-only"
+    },
+    {
+      "id": "225",
+      "title": "Jean-Michel Kellerman: Modern Pop Pack",
+      "artist": "Jean-Michel Kellerman",
+      "instrument": "Guitar",
+      "source": "https://marketplace.anagram.shop/learn-more/225",
+      "summary": "适合现代流行吉他：闪亮合唱、梦幻质地、宽混响和多种延迟。官方标注包含 Guitar Essentials 专属块。",
+      "presets": [],
+      "totalPresets": null,
+      "detailStatus": "pack-only"
+    },
+    {
+      "id": "226",
+      "title": "Paajanenae: Deck of OD's Pack",
+      "artist": "Paajanenae",
+      "instrument": "Bass",
+      "source": "https://marketplace.anagram.shop/learn-more/226",
+      "summary": "Olli Paajanen 做的九款贝斯预设，从不饱和到重饱和，多数使用设备既有的 NENAE NAM；一部分用 Cognate Pultrick 补低频和亮度。",
+      "presets": [],
+      "totalPresets": 9,
+      "detailStatus": "pack-only"
+    },
+    {
+      "id": "227",
+      "title": "Zlatoyar: Metal-Fingers Bass Pack",
+      "artist": "Zlatoyar",
+      "instrument": "Bass",
+      "source": "https://marketplace.anagram.shop/learn-more/227",
+      "summary": "为指弹金属贝斯设计，从粗粝的重低频到能穿过重吉他的饱和击打感。以原厂块为主，另有少量市场块；先配输入电平，再校 EQ。",
+      "presets": [],
+      "totalPresets": null,
+      "detailStatus": "pack-only"
+    },
+    {
+      "id": "228",
+      "title": "Leigh Fuge: 80 Rock Tone Pack",
+      "artist": "Leigh Fuge",
+      "instrument": "Guitar",
+      "source": "https://marketplace.anagram.shop/learn-more/228",
+      "summary": "九个八十年代摇滚吉他预设，每个有三场景。从直入调音台的清音、耳机小放大器到高增益金属和机架延迟。",
+      "presets": [
+        {
+          "name": "Studio DI Clean",
+          "summary": "复古录音棚直入调音台的八十年代清音。",
+          "source": "https://marketplace.anagram.shop/learn-more/228"
+        },
+        {
+          "name": "SomewhereInTone",
+          "summary": "三个场景，取材于英伦重金属新浪潮的一张经典专辑。",
+          "source": "https://marketplace.anagram.shop/learn-more/228"
+        },
+        {
+          "name": "DefMan Drive",
+          "summary": "经典耳机放大器的驱动音色。",
+          "source": "https://marketplace.anagram.shop/learn-more/228"
+        },
+        {
+          "name": "Sunset Blvd.",
+          "summary": "从干爽激进的发金属驱动切到宽立体声主音。",
+          "source": "https://marketplace.anagram.shop/learn-more/228"
+        },
+        {
+          "name": "DefMan Clean",
+          "summary": "经典耳机放大器的清音。",
+          "source": "https://marketplace.anagram.shop/learn-more/228"
+        },
+        {
+          "name": "Talkn Bout Tone",
+          "summary": "通过变压器风格模块，做出大音量 Plexi 的主音手感。",
+          "source": "https://marketplace.anagram.shop/learn-more/228"
+        },
+        {
+          "name": "80s Lead",
+          "summary": "八十年代体育场主音，分干、湿和干湿混合场景。",
+          "source": "https://marketplace.anagram.shop/learn-more/228"
+        },
+        {
+          "name": "NWOBHM",
+          "summary": "基于八十年代早中期英伦重金属音色的多个场景。",
+          "source": "https://marketplace.anagram.shop/learn-more/228"
+        },
+        {
+          "name": "80s Rack Delay",
+          "summary": "大幅调制的机架延迟，从 shimmer 到双延迟。",
+          "source": "https://marketplace.anagram.shop/learn-more/228"
+        }
+      ],
+      "totalPresets": 9,
+      "detailStatus": "official-complete"
+    },
+    {
+      "id": "229",
+      "title": "Leigh Fuge: Blues Tone Pack",
+      "artist": "Leigh Fuge",
+      "instrument": "Guitar",
+      "source": "https://marketplace.anagram.shop/learn-more/229",
+      "summary": "九个布鲁斯吉他预设，从德州摇滚到高余量清音与现代过载，适合从伴奏切换到主音。",
+      "presets": [
+        {
+          "name": "Contoneiuum",
+          "summary": "高余量清音、摆动颤音与厚实布鲁斯主音。",
+          "source": "https://marketplace.anagram.shop/learn-more/229"
+        },
+        {
+          "name": "Derek Clapton",
+          "summary": "小型美式音箱推到破音临界。",
+          "source": "https://marketplace.anagram.shop/learn-more/229"
+        },
+        {
+          "name": "60s Brit Stack",
+          "summary": "六十年代英式全堆叠音箱风格。",
+          "source": "https://marketplace.anagram.shop/learn-more/229"
+        },
+        {
+          "name": "Bluesbreakin’",
+          "summary": "以经典布鲁斯摇滚录音的音箱质地为参考。",
+          "source": "https://marketplace.anagram.shop/learn-more/229"
+        },
+        {
+          "name": "Blues Lawyer",
+          "summary": "高价音箱系统前堆叠多级过载的设计。",
+          "source": "https://marketplace.anagram.shop/learn-more/229"
+        },
+        {
+          "name": "US Blues",
+          "summary": "七十年代美国西海岸质感，用中增益过载推小型组合箱。",
+          "source": "https://marketplace.anagram.shop/learn-more/229"
+        },
+        {
+          "name": "ZZ Tone",
+          "summary": "七十年代至八十年代末的德州布鲁斯摇滚取向。",
+          "source": "https://marketplace.anagram.shop/learn-more/229"
+        },
+        {
+          "name": "Steve Ray Tone",
+          "summary": "德州大师式三场景，从亮净清音到 shuffle。",
+          "source": "https://marketplace.anagram.shop/learn-more/229"
+        },
+        {
+          "name": "Modern Blues",
+          "summary": "以当代布鲁斯乐手的音色为灵感。",
+          "source": "https://marketplace.anagram.shop/learn-more/229"
+        }
+      ],
+      "totalPresets": 9,
+      "detailStatus": "official-complete"
+    },
+    {
+      "id": "230",
+      "title": "Ted Gould: G-Funk Pack",
+      "artist": "Ted Gould",
+      "instrument": "Bass",
+      "source": "https://marketplace.anagram.shop/learn-more/230",
+      "summary": "Ted Talks Bass 的 Ted Gould 为 Axioma 做的合成贝斯包，用西海岸 hip-hop 和八十年代 boogie funk 的弹跳感组织低音。",
+      "presets": [],
+      "totalPresets": null,
+      "detailStatus": "pack-only"
+    },
+    {
+      "id": "231",
+      "title": "Uriah Duffy: Workhorse Pack",
+      "artist": "Uriah Duffy",
+      "instrument": "Bass",
+      "source": "https://marketplace.anagram.shop/learn-more/231",
+      "summary": "从日常演出板开始，含八度/包络、失真和 Fuzz；第二板改用复古/现代音箱切换。作者说明付费块是可选的。",
+      "presets": [],
+      "totalPresets": null,
+      "detailStatus": "pack-only"
+    },
+    {
+      "id": "232",
+      "title": "Nate's Bass Essentials",
+      "artist": "Nate Navarro",
+      "instrument": "Bass",
+      "source": "https://marketplace.anagram.shop/learn-more/232",
+      "summary": "九款来自巡演、录音和新实验的贝斯音色。全部使用 Anagram 默认块，不必另购插件。",
+      "presets": [],
+      "totalPresets": 9,
+      "detailStatus": "pack-only"
+    },
+    {
+      "id": "233",
+      "title": "Chino Vargas: Clean Bass Pack",
+      "artist": "Chino Vargas",
+      "instrument": "Bass",
+      "source": "https://marketplace.anagram.shop/learn-more/233",
+      "summary": "从暖而复古到清晰的现代干净贝斯，用在 R&B、福音、流行、Soul 或独奏，侧重录音中的可用性。",
+      "presets": [],
+      "totalPresets": null,
+      "detailStatus": "pack-only"
+    },
+    {
+      "id": "234",
+      "title": "Chino Vargas: Funky Bass Pack",
+      "artist": "Chino Vargas",
+      "instrument": "Bass",
+      "source": "https://marketplace.anagram.shop/learn-more/234",
+      "summary": "七八十年代 Funk、Disco 到现代电子律动；用包络滤波、相位、八度和合成效果配合经典音箱和箱体。",
+      "presets": [],
+      "totalPresets": null,
+      "detailStatus": "pack-only"
+    },
+    {
+      "id": "235",
+      "title": "Chino Vargas: Rock-Metal Bass Pack",
+      "artist": "Chino Vargas",
+      "instrument": "Bass",
+      "source": "https://marketplace.anagram.shop/learn-more/235",
+      "summary": "从七十年代经典摇滚跨到硬摇滚、前卫金属、Djent 和数学摇滚，以不同过载、失真与增益纹理塑造低音。",
+      "presets": [],
+      "totalPresets": null,
+      "detailStatus": "pack-only"
+    },
+    {
+      "id": "236",
+      "title": "Joe Calderone: Canadian Prog Bass",
+      "artist": "Joe Calderone",
+      "instrument": "Bass",
+      "source": "https://marketplace.anagram.shop/learn-more/236",
+      "summary": "按加拿大三人组现场及录音设备抓几个年代的前卫贝斯音色。包含双输出 Rick 风格、单输出 Mono 和双拾音器/J 型贝斯用法。",
+      "presets": [
+        {
+          "name": "01A",
+          "summary": "面向双输出 Rick 风格贝斯：高音拾音器走输入，低音拾音器走 FX Return。 这几条共用官方接线说明；独立名称与声音细节未公开。",
+          "source": "https://marketplace.anagram.shop/learn-more/236"
+        },
+        {
+          "name": "01B",
+          "summary": "面向双输出 Rick 风格贝斯：高音拾音器走输入，低音拾音器走 FX Return。 这几条共用官方接线说明；独立名称与声音细节未公开。",
+          "source": "https://marketplace.anagram.shop/learn-more/236"
+        },
+        {
+          "name": "01C",
+          "summary": "面向双输出 Rick 风格贝斯：高音拾音器走输入，低音拾音器走 FX Return。 这几条共用官方接线说明；独立名称与声音细节未公开。",
+          "source": "https://marketplace.anagram.shop/learn-more/236"
+        },
+        {
+          "name": "02A",
+          "summary": "给普通单输出贝斯做的 Mono 版本，对应前三款的录音音色取向。 这几条共用官方接线说明；独立名称与声音细节未公开。",
+          "source": "https://marketplace.anagram.shop/learn-more/236"
+        },
+        {
+          "name": "02B",
+          "summary": "给普通单输出贝斯做的 Mono 版本，对应前三款的录音音色取向。 这几条共用官方接线说明；独立名称与声音细节未公开。",
+          "source": "https://marketplace.anagram.shop/learn-more/236"
+        },
+        {
+          "name": "02C",
+          "summary": "给普通单输出贝斯做的 Mono 版本，对应前三款的录音音色取向。 这几条共用官方接线说明；独立名称与声音细节未公开。",
+          "source": "https://marketplace.anagram.shop/learn-more/236"
+        },
+        {
+          "name": "03A",
+          "summary": "双拾音器贝斯可略收琴颈拾音器音量和总音色。",
+          "source": "https://marketplace.anagram.shop/learn-more/236"
+        },
+        {
+          "name": "03B",
+          "summary": "按 J 型贝斯设计，两拾音器开满、音色全开。 这几条共用官方接线说明；独立名称与声音细节未公开。",
+          "source": "https://marketplace.anagram.shop/learn-more/236"
+        },
+        {
+          "name": "03C",
+          "summary": "按 J 型贝斯设计，两拾音器开满、音色全开。 这几条共用官方接线说明；独立名称与声音细节未公开。",
+          "source": "https://marketplace.anagram.shop/learn-more/236"
+        }
+      ],
+      "totalPresets": 9,
+      "detailStatus": "official-partial"
+    },
+    {
+      "id": "237",
+      "title": "Gabe Costa: Essentials",
+      "artist": "Gabe Costa",
+      "instrument": "Bass",
+      "source": "https://marketplace.anagram.shop/learn-more/237",
+      "summary": "九款本人日常演出、录音和电视工作使用的预设，覆盖 slap、指弹、独奏和氛围；用到 shimmer、flanger 等。",
+      "presets": [
+        {
+          "name": "KHAOSAN ROAD",
+          "summary": "Gabe 为自己的曲目制作并实际使用的特别预设。",
+          "source": "https://marketplace.anagram.shop/learn-more/237"
+        }
+      ],
+      "totalPresets": 9,
+      "detailStatus": "official-partial"
+    },
+    {
+      "id": "238",
+      "title": "John Nathan Cordy: Single Coil Guitar Tones",
+      "artist": "John Nathan Cordy",
+      "instrument": "Guitar",
+      "source": "https://marketplace.anagram.shop/learn-more/238",
+      "summary": "单线圈吉他主音与氛围：多档增益、双音箱、移调和踏板控制的冻结声垫。官方标注包含 Guitar Essentials 专属块。",
+      "presets": [
+        {
+          "name": "JC Lead Main",
+          "summary": "Deluxe 搭压缩和 boost，三场景做饱满主音。",
+          "source": "https://marketplace.anagram.shop/learn-more/238"
+        },
+        {
+          "name": "JC Vox Leads",
+          "summary": "C 3 Emerald 的三档增益主音。",
+          "source": "https://marketplace.anagram.shop/learn-more/238"
+        },
+        {
+          "name": "JC Deluxe Leads",
+          "summary": "Deluxe 的三档增益主音。",
+          "source": "https://marketplace.anagram.shop/learn-more/238"
+        },
+        {
+          "name": "JC Blues Driv Leads",
+          "summary": "Blues Driver 推双音箱，三个场景。",
+          "source": "https://marketplace.anagram.shop/learn-more/238"
+        },
+        {
+          "name": "JC AC30 DVERB Leads",
+          "summary": "C3 Emerald 和 Deluxe 双音箱主音，三个场景。",
+          "source": "https://marketplace.anagram.shop/learn-more/238"
+        },
+        {
+          "name": "JC 5150 Chug",
+          "summary": "双音箱重型节奏，三个移调方案。",
+          "source": "https://marketplace.anagram.shop/learn-more/238"
+        },
+        {
+          "name": "Freeze JC30",
+          "summary": "用表情踏板和 C3 Emerald 形成无限冻结声垫，三个场景。",
+          "source": "https://marketplace.anagram.shop/learn-more/238"
+        },
+        {
+          "name": "Plexi Vibes",
+          "summary": "三个基于 Plexi 的场景。",
+          "source": "https://marketplace.anagram.shop/learn-more/238"
+        },
+        {
+          "name": "Freeze JC",
+          "summary": "用表情踏板和 Deluxe 持续冻结，三个场景。",
+          "source": "https://marketplace.anagram.shop/learn-more/238"
+        }
+      ],
+      "totalPresets": 9,
+      "detailStatus": "official-complete"
+    },
+    {
+      "id": "239",
+      "title": "The Studio Rats Pack",
+      "artist": "The Studio Rats",
+      "instrument": "Guitar",
+      "source": "https://marketplace.anagram.shop/learn-more/239",
+      "summary": "九个实用吉他音色，从光亮清音、颤音和 slapback 到环境铺底、八十年代节奏与高增益。官方标注包含 Guitar Essentials 专属块。",
+      "presets": [
+        {
+          "name": "TSR 80’s Clean",
+          "summary": "明亮、打磨感强的八十年代清音。",
+          "source": "https://marketplace.anagram.shop/learn-more/239"
+        },
+        {
+          "name": "TSR Clean Trem",
+          "summary": "柔润清音配有规律脉动的颤音。",
+          "source": "https://marketplace.anagram.shop/learn-more/239"
+        },
+        {
+          "name": "TSR Deluxe Slap Delay",
+          "summary": "Deluxe 式清音加 slapback，适合乡村和 rockabilly。",
+          "source": "https://marketplace.anagram.shop/learn-more/239"
+        },
+        {
+          "name": "TSR P & W Tone",
+          "summary": "空间感大的氛围音色，供音量渐起或铺底。",
+          "source": "https://marketplace.anagram.shop/learn-more/239"
+        },
+        {
+          "name": "TSR EDGE BREAKUP",
+          "summary": "轻弹干净、用力弹就出现粗粒破音。",
+          "source": "https://marketplace.anagram.shop/learn-more/239"
+        },
+        {
+          "name": "TSR WhiteCliffS Jon",
+          "summary": "圆滑、有歌唱感的器乐主音。",
+          "source": "https://marketplace.anagram.shop/learn-more/239"
+        },
+        {
+          "name": "TSR 80’s Rhy N Lead",
+          "summary": "八十年代摇滚音箱组，覆盖粗砺节奏和延展主音。",
+          "source": "https://marketplace.anagram.shop/learn-more/239"
+        },
+        {
+          "name": "TSR Lead",
+          "summary": "延音充足、咬字清楚、容易穿过混音的独奏音色。",
+          "source": "https://marketplace.anagram.shop/learn-more/239"
+        },
+        {
+          "name": "TSR HIGHGAIN",
+          "summary": "紧致、饱和度高的现代重摇滚/金属。",
+          "source": "https://marketplace.anagram.shop/learn-more/239"
+        }
+      ],
+      "totalPresets": 9,
+      "detailStatus": "official-complete"
+    }
+  ],
+  "coverageNote": "官方商城显示 18 个免费包、14 位署名创作者。逐条仅收录官方详情实际列出的名称、编号或说明；空白不代表包里没有其他预设。"
+}

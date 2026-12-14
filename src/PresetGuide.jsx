@@ -9,6 +9,7 @@ export function SectionTabs({ view, change }) {
   return <nav className="section-tabs" aria-label="图鉴分区">
     <button aria-pressed={view === 'blocks'} onClick={() => change('blocks')}>单块图鉴</button>
     <button aria-pressed={view === 'presets'} onClick={() => change('presets')}>预设效果链</button>
+    <button aria-pressed={view === 'artists'} onClick={() => change('artists')}>艺人预设</button>
   </nav>;
 }
 export function PresetDirectory({ state, update, items, selected, choose, searchRef }) {
@@ -16,7 +17,7 @@ export function PresetDirectory({ state, update, items, selected, choose, search
   useEffect(() => { list.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' }); }, [selected?.id]);
   return <div className="lcd directory-screen preset-directory">
     <div className="search-box"><Search size={28} aria-hidden="true" /><input ref={searchRef} type="search" aria-label="搜索预设、单块或用途" placeholder="搜索预设或用途" value={state.query} onChange={e => update({ query: e.target.value })} />
-      {state.query && <button onClick={() => update({ query: '' })} aria-label="清空预设搜索"><X size={24} /></button>}</div>
+      {state.query && <button onClick={() => { update({ query: '' }); searchRef.current?.focus(); }} aria-label="清空预设搜索"><X size={24} /></button>}</div>
     <div className="primary-filters">
       <select aria-label="预设用途" value={state.presetCategory || '全部用途'} onChange={e => update({ presetCategory: e.target.value })}>{presetCategories.map(c => <option key={c}>{c}</option>)}</select>
       <select aria-label="预设链路类型" value={state.topology || '全部链路'} onChange={e => update({ topology: e.target.value })}>{['全部链路', '单路串联', '双路并行'].map(c => <option key={c}>{c}</option>)}</select>

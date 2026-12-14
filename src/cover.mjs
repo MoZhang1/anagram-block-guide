@@ -1,4 +1,4 @@
-export const COVER_DURATION = 860;
+export const COVER_DURATION = 1100;
 
 export function initialCoverPhase(route, knownIds) {
   return route.id && knownIds.has(route.id) ? "open" : "closed";

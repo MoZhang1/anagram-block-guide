@@ -1,0 +1,14 @@
+.directory-list .artist-row {grid-template-columns:38px minmax(0,1fr) 18px; min-height:74px; gap:8px}
+.artist-row .initials {border:2px solid; text-align:center; font:18px/32px DexPixel,sans-serif}
+.artist-row .dex-name {white-space:normal; overflow-wrap:anywhere; line-height:1.18}
+.artist-row small {display:block; font:13px/1.4 system-ui,sans-serif; margin-top:4px; text-shadow:none}
+.artist-detail .index-line {height:auto; min-height:34px; flex-wrap:wrap; font-size:16px}
+.artist-detail h2 {font-size:23px; line-height:1.5; margin:14px 0 8px}
+.artist-detail .technical-copy,.artist-credit,.artist-note,.related-packs,.install {font:15px/1.65 system-ui,sans-serif; overflow-wrap:anywhere}
+.artist-detail a,.install summary,.related-packs button {text-decoration:underline; text-underline-offset:3px}
+.related-packs {display:flex; flex-wrap:wrap; gap:10px; margin-block:12px}
+.artist-note,.install {border-top:1px solid var(--line); padding:12px 0; margin-top:10px}
+.artist-note h3 {font-size:17px}
+.artist-note p {margin:4px 0}
+.artist-note a {font-size:13px}
+.directory-screen:has(.artist-row) .directory-status {font-size:16px}

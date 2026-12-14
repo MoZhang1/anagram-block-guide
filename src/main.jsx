@@ -5,8 +5,6 @@ import {
   X,
   ChevronRight,
   ChevronLeft,
-  ChevronUp,
-  ChevronDown,
   Heart,
   Share2,
   Check,
@@ -33,15 +31,23 @@ import {
 import { PanelGuide, Modal, SourceLink } from "./PanelGuide.jsx";
 import { DexCover } from "./DexCover.jsx";
 import { SectionTabs, PresetDirectory, PresetDetail } from "./PresetGuide.jsx";
-import { presets, presetIds, filterPresets, readGuideRoute, writeGuideRoute } from "./presets.mjs";
+import { presets, presetIds, filterPresets } from "./presets.mjs";
 import { COVER_DURATION, initialCoverPhase, nextCoverPhase } from "./cover.mjs";
+import { ArtistDirectory, ArtistDetail } from "./ArtistGuide.jsx";
+import { filterPacks, packs } from "./artists.mjs";
+import { Workbench } from "./Workbench.jsx";
+import { readScreen, screenHash } from "./guide-route.mjs";
 import "./styles.css";
+import { DeviceKeys } from "./Keys.jsx";
+import { stepBank, mapKey } from "./hardware.mjs";
+import "./instrument.css";
 
 const assetUrl = (path) => import.meta.env.BASE_URL + path;
-const initial = readGuideRoute(location.hash);
+const {state: initial, pair: initialPair} = readScreen(location.hash);
 const knownEntryIds = new Set([...dexNumbers.keys(), ...presetIds]);
 const resetFilters = {
   query: "",
+  instrument: "",
   category: "全部单块",
   origin: "全部来源",
   cost: "全部",
@@ -81,11 +87,11 @@ function Directory({
           type="search"
           value={state.query}
           onChange={(e) => update({ query: e.target.value })}
-          placeholder="搜索单块名称"
+          placeholder="名称、旋钮或音色"
           aria-label="搜索单块名称、旋钮或音色"
         />
         {state.query && (
-          <button onClick={() => update({ query: "" })} aria-label="清空搜索">
+          <button onClick={() => { update({ query: "" }); searchRef.current?.focus(); }} aria-label="清空搜索">
             <X size={24} />
           </button>
         )}
@@ -207,57 +213,11 @@ function Directory({
   );
 }
 
-function DeviceKeys({ navigate, confirm, back }) {
-  return (
-    <div className="device-keys">
-      <div className="dpad" aria-label="图鉴方向键">
-        <button
-          className="dpad-up"
-          onClick={() => navigate(-1)}
-          aria-label="上一个条目"
-        >
-          <ChevronUp />
-        </button>
-        <button className="dpad-left" onClick={back} aria-label="返回列表">
-          <ChevronLeft />
-        </button>
-        <i aria-hidden="true" />
-        <button
-          className="dpad-right"
-          onClick={confirm}
-          aria-label="查看当前条目"
-        >
-          <ChevronRight />
-        </button>
-        <button
-          className="dpad-down"
-          onClick={() => navigate(1)}
-          aria-label="下一个条目"
-        >
-          <ChevronDown />
-        </button>
-      </div>
-      <button className="hardware-key" onClick={confirm}>
-        <i aria-hidden="true" />
-        <span>A 确认</span>
-      </button>
-      <button className="hardware-key" onClick={back}>
-        <i aria-hidden="true" />
-        <span>B 返回</span>
-      </button>
-      <div className="speaker" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-    </div>
-  );
-}
-
 function Detail({
+  compare,
   block,
   onBack,
+  fromPreset,
   navigate,
   favorite,
   toggleFavorite,
@@ -295,10 +255,11 @@ function Detail({
       <div className="detail-scroll">
         <button className="mobile-back text-button" onClick={onBack}>
           <ArrowLeft size={18} />
-          返回列表
+          {fromPreset ? "返回预设" : "返回列表"}
         </button>
         <div className="index-line">
           <span>No.{dexNumbers.get(block.id)}</span>
+          <button className="compare-key" onClick={compare}>A/B 对比</button>
           <span className="signal" aria-hidden="true">
             <i />
             <i />
@@ -319,7 +280,7 @@ function Detail({
         {block.controlsFirmware && <p className="firmware-note">KosmOS {block.controlsFirmware} 旋钮已补充 · 面板图为旧版参考</p>}
         {block.introducedFirmware && <p className="firmware-note">KosmOS {block.introducedFirmware} 新增</p>}
         <div className="dex-entry">{dexDescription(block)}</div>
-        <PanelGuide block={block} />
+        <PanelGuide block={block} pixel={pixels[block.id].src} />
         {block.id === "factory-tone-3000" && (
           <a className="capture-guide-link" href={import.meta.env.BASE_URL + "capture/"}>
             NAM 采集教程：从 Create Capture 到 A/B 对比 <span aria-hidden="true">↗</span>
@@ -408,6 +369,7 @@ function About({ close }) {
         </p>
         <p>预设分区另收录 Darkglass Suite 6.11.0 随包的 36 条贝斯工厂预设，展示基础链路、旁通状态与参数。它不是当前设备读取结果，也不含 Guitar Essentials、社区预设和场景绑定。用途与调节建议属于编辑分析；歌曲或乐手出处未确认时明确标注。</p>
         <p>
+          艺人预设按官方包页区分逐项说明、部分或分组说明和仅包级介绍。A/B 对比只展示资料。
           收藏只保存于当前浏览器。网站不控制设备，不收集设备数据，不分发付费插件。红色图鉴界面为致敬设计，与
           Darkglass、宝可梦及相关权利人无官方关联。
         </p>
@@ -423,7 +385,7 @@ function About({ close }) {
 
 function App() {
   const [phase, setPhase] = useState(() =>
-    initial.view === 'presets' ? 'open' : initialCoverPhase(initial, knownEntryIds),
+    initialPair || initial.view !== 'blocks' ? 'open' : initialCoverPhase(initial, knownEntryIds),
   );
   const phaseRef = useRef(phase);
   const transitionTimer = useRef(null);
@@ -432,9 +394,11 @@ function App() {
   const focusAfterTransition = useRef(false);
   const [state, setState] = useState({
     ...initial,
-    id: initial.id || (initial.view === 'presets' ? presets[0].id : data.blocks[0].id),
+    id: initial.id || (initial.view === 'presets' ? presets[0].id : initial.view === 'artists' ? packs[0]?.id : data.blocks[0].id),
   });
-  const [mobileDetail, setMobileDetail] = useState(!!initial.id);
+  const [pair, setPair] = useState(initialPair);
+  const [mobileDetail, setMobileDetail] = useState(!!initial.id || !!initialPair);
+  const [returnPreset, setReturnPreset] = useState(null);
   const [favorites, setFavorites] = useState(() => {
     try {
       return readFavorites(localStorage);
@@ -446,6 +410,13 @@ function App() {
   const [about, setAbout] = useState(false);
   const [storageNote, setStorageNote] = useState("");
   const searchRef = useRef(null);
+  const bankMemory = useRef(new Map());
+  const [activeKey, setActiveKey] = useState(null);
+  const keyTimer = useRef();
+  const [editingPair, setEditingPair] = useState(false);
+  const ready = !!pair?.every(Boolean) && !editingPair;
+  useEffect(() => () => clearTimeout(keyTimer.current), []);
+  useEffect(() => { if (!pair) setEditingPair(false); }, [pair]);
   function changeCover(action) {
     const next = nextCoverPhase(
       phaseRef.current,
@@ -479,46 +450,94 @@ function App() {
       focusAfterTransition.current = false;
     }
   }, [phase]);
+  const isPresets = state.view === 'presets';
+  const isArtist = state.view === 'artists';
   const blocks = useMemo(
     () =>
-      filterBlocks(data.blocks, state).filter(
+      state.view !== "blocks" ? [] : filterBlocks(data.blocks, state).filter(
         (b) => !onlyFavorites || favorites.includes(b.id),
       ),
     [state, favorites, onlyFavorites],
   );
-  const isPresets = state.view === 'presets';
-  const filteredPresets = useMemo(() => filterPresets(state), [state]);
-  const entries = isPresets ? filteredPresets : blocks;
+  const filteredPresets = useMemo(() => isPresets ? filterPresets(state) : [], [state]);
+  const filteredPacks = useMemo(() => isArtist ? filterPacks(state) : [], [state]);
+  const entries = isArtist ? filteredPacks : isPresets ? filteredPresets : blocks;
   const selected = entries.find((b) => b.id === state.id) || entries[0];
-  const update = (patch) => setState((s) => ({ ...s, ...patch }));
+  const update = (patch) => {
+    setPair(null);
+    setReturnPreset(null);
+    if (!patch.id) setMobileDetail(false);
+    setState((s) => ({ ...s, ...patch }));
+  };
+  function focusDetail() {
+    requestAnimationFrame(() => {
+      const target = document.querySelector('.right-shell .block-title');
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+    });
+  }
+  function closeCompare() {
+    setPair(null);
+    requestAnimationFrame(() => document.querySelector('.compare-key')?.focus({preventScroll:true}));
+  }
   const changeSection = (view) => {
-    update({ ...resetFilters, view, id: view === 'presets' ? presets[0].id : data.blocks[0].id, presetCategory: '全部用途', topology: '全部链路' });
-    setOnlyFavorites(false);
+    if (view === state.view) {
+      setPair(null);
+      setMobileDetail(false);
+      return;
+    }
+    bankMemory.current.set(state.view, { state: {...state, id:selected?.id || state.id}, onlyFavorites });
+    const last = bankMemory.current.get(view);
+    update(last?.state || { ...resetFilters, view, id: view === 'presets' ? presets[0].id : view === 'artists' ? packs[0]?.id : data.blocks[0].id, presetCategory: '全部用途', topology: '全部链路' });
+    setOnlyFavorites(last?.onlyFavorites || false);
     setMobileDetail(false);
   };
   const openBlock = (id) => {
     update({ ...resetFilters, view: 'blocks', id });
+    if (isPresets) setReturnPreset({...state, id:selected.id});
+    focusDetail();
     setOnlyFavorites(false);
     setMobileDetail(true);
   };
-  const choose = (id) => {
+  const choose = (id, related = false) => {
+    if (related) update({ query: "", instrument: "" });
+    focusDetail();
     update({ id });
     setMobileDetail(true);
   };
   const navigate = (direction) => {
     const b = adjacentBlock(entries, selected?.id, direction);
-    if (b) update({ id: b.id });
+    if (b) {
+      const inDetail = document.activeElement?.closest('.right-shell');
+      update({ id: b.id });
+      if (inDetail) focusDetail();
+    }
   };
   const back = () => {
+    if (pair) return closeCompare();
+    if (returnPreset) {
+      setState(returnPreset);
+      setReturnPreset(null);
+      focusDetail();
+      return;
+    }
+    if (!mobileDetail && (state.query || onlyFavorites)) {
+      update({ query: "" });
+      setOnlyFavorites(false);
+    }
     setMobileDetail(false);
-    requestAnimationFrame(() =>
-      searchRef.current?.focus({ preventScroll: true }),
-    );
+    requestAnimationFrame(() => {
+      const row = document.querySelector('.directory-list [aria-pressed="true"]');
+      (row || searchRef.current)?.focus({preventScroll:true});
+      row?.scrollIntoView({block:"nearest"});
+    });
   };
   useEffect(() => {
-    if (matchMedia("(max-width: 760px)").matches)
+    if (mobileDetail && matchMedia("(max-width: 760px)").matches)
       window.scrollTo({ top: 0, behavior: "instant" });
-  }, [mobileDetail, selected?.id]);
+  }, [mobileDetail, selected?.id, pair]);
   function toggleFavorite() {
     if (!selected) return;
     const next = favorites.includes(selected.id)
@@ -538,59 +557,100 @@ function App() {
     history.replaceState(
       null,
       "",
-      writeGuideRoute({ ...state, id: selected?.id || "" }),
+      screenHash({ ...state, id: selected?.id || "" }, pair),
     );
-  }, [state, selected?.id, phase]);
+  }, [state, selected?.id, phase, pair]);
   useEffect(() => {
     document.title =
       phase === "open" && selected
-        ? selected.name + (isPresets ? " · Anagram 预设效果链" : " · Anagram 单块图鉴")
+        ? pair ? "A/B 对比 · Anagram" : isArtist ? selected.title + " · Anagram 艺人预设" : selected.name + (isPresets ? " · Anagram 预设效果链" : " · Anagram 单块图鉴")
         : "Anagram 单块图鉴";
-  }, [selected, phase, isPresets]);
+  }, [selected, phase, isPresets, isArtist, pair]);
   useEffect(() => {
     const route = () => {
-      const next = readGuideRoute(location.hash);
+      const {state:next, pair:nextPair} = readScreen(location.hash);
+      setPair(nextPair);
+      setReturnPreset(null);
       setState(next);
       setOnlyFavorites(false);
-      setMobileDetail(!!next.id);
+      setMobileDetail(!!next.id || !!nextPair);
       clearTimeout(transitionTimer.current);
-      const nextPhase = next.view === 'presets' ? 'open' : initialCoverPhase(next, knownEntryIds);
+      const nextPhase = nextPair || next.view !== 'blocks' ? 'open' : initialCoverPhase(next, knownEntryIds);
       phaseRef.current = nextPhase;
       setPhase(nextPhase);
     };
     addEventListener("hashchange", route);
     return () => removeEventListener("hashchange", route);
   }, []);
+  function press(id) {
+    if (phase !== 'open') return;
+    clearTimeout(keyTimer.current);
+    setActiveKey(id);
+    keyTimer.current = setTimeout(() => setActiveKey(null), 155);
+    const dir = ['up','left'].includes(id) ? -1 : 1;
+    if (id === 'b') return back();
+    if (pair) {
+      const screen = document.querySelector('.ab');
+      if (id === 'a') {
+        screen.querySelector(ready ? '.ab-swap' : '.ab-results button:enabled')?.click();
+      } else if (id === 'up' || id === 'down') {
+        const scroll = screen.querySelector('.detail-scroll');
+        scroll.scrollBy({top:dir * scroll.clientHeight * .6, behavior:
+          matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      } else {
+        const tabs = [...screen.querySelectorAll('.ab-tabs button')];
+        if (!tabs.length) return;
+        const current = tabs.findIndex(tab => tab.getAttribute('aria-pressed') === 'true');
+        tabs[(current + dir + tabs.length) % tabs.length].click();
+        screen.querySelector('.detail-scroll').scrollTop = 0;
+      }
+      return;
+    }
+    if (id === 'a') {
+      if (selected) choose(selected.id);
+      else searchRef.current?.focus();
+    } else if (id === 'left' || id === 'right') {
+      changeSection(stepBank(state.view, dir));
+    } else navigate(dir);
+  }
   useEffect(() => {
     const key = (e) => {
-      if (phase !== "open") return;
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      if (phase !== 'open' || e.isComposing || e.defaultPrevented ||
+          document.querySelector('[role="dialog"]')) return;
+      const search = searchRef.current;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setPair(null);
         setMobileDetail(false);
-        searchRef.current?.focus();
+        requestAnimationFrame(() => { search?.focus(); search?.select(); });
         return;
       }
-      if (e.key === "Escape") {
-        setAbout(false);
-        return;
-      }
-      if (
-        document.querySelector('[role="dialog"]') ||
-        /INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY/.test(e.target.tagName)
-      )
-        return;
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-        e.preventDefault();
-        navigate(e.key === "ArrowDown" ? 1 : -1);
-      }
+      if (e.metaKey || e.altKey || e.ctrlKey) return;
+      const target = e.target;
+      const action = mapKey(e.key, {
+        search: target === search, comparison: !!pair,
+        typing: !!target.closest('input,select,textarea,[contenteditable]'),
+        native: !!target.closest('button,summary,a'),
+      });
+      if (!action) return;
+      e.preventDefault();
+      if (e.repeat && !['up','down'].includes(action)) return;
+      if (e.key === 'Escape' && target === search && state.query) return update({query:''});
+      const inList = target.closest('.dex-row');
+      press(action);
+      if (inList && (action === 'up' || action === 'down')) requestAnimationFrame(() =>
+        document.querySelector('.dex-row.selected')?.focus({preventScroll:true}));
     };
-    addEventListener("keydown", key);
-    return () => removeEventListener("keydown", key);
-  }, [entries, selected?.id, phase]);
+    addEventListener('keydown', key);
+    return () => removeEventListener('keydown', key);
+  });
   return (
     <div
       className="dex-experience"
       data-phase={phase}
+      data-bank={state.view}
+      data-focus={pair ? 'compare' : mobileDetail ? 'detail' : 'list'}
+      data-key={activeKey}
       style={{ "--cover-time": `${COVER_DURATION}ms` }}
     >
       <div
@@ -624,17 +684,18 @@ function App() {
                 e.preventDefault();
                 update({ ...resetFilters, view: 'blocks', id: data.blocks[0].id });
                 setOnlyFavorites(false);
-                back();
+                setMobileDetail(false);
               }}
             >
-              ANAGRAM 单块图鉴
+              <strong>ANAGRAM</strong> 单块图鉴
             </a>
           </header>
           <SectionTabs view={state.view} change={changeSection} />
-          <a className="capture-guide-link" href={import.meta.env.BASE_URL + "capture/"}>
-            <span>NAM 采集教程</span><span aria-hidden="true">↗</span>
-          </a>
-          {isPresets ? <PresetDirectory state={state} update={update} items={filteredPresets} selected={selected} choose={choose} searchRef={searchRef} /> : <Directory
+          <div className="legends">
+            <span>{pair ? '↑ ↓ 滚动　← → 对比页' : '↑ ↓ 选条目　← → 切分区'}</span>
+            <a className="capture-guide-link" href={import.meta.env.BASE_URL + "capture/"}>NAM 采集教程 ↗</a>
+          </div>
+          {isArtist ? <ArtistDirectory state={state} update={update} items={filteredPacks} selected={selected} choose={choose} searchRef={searchRef} /> : isPresets ? <PresetDirectory state={state} update={update} items={filteredPresets} selected={selected} choose={choose} searchRef={searchRef} /> : <Directory
             state={state}
             update={update}
             blocks={blocks}
@@ -645,11 +706,8 @@ function App() {
             onlyFavorites={onlyFavorites}
             setOnlyFavorites={setOnlyFavorites}
           />}
-          <DeviceKeys
-            navigate={navigate}
-            confirm={() => selected && choose(selected.id)}
-            back={back}
-          />
+          <DeviceKeys press={press} active={activeKey} comparison={!!pair}
+            ready={ready} canConfirm={!!pair || !!selected} />
           <button
             className="case-screw"
             aria-label="收录说明"
@@ -665,9 +723,17 @@ function App() {
           <i />
           <i />
         </div>
-        <section className="shell right-shell" aria-label={isPresets ? '预设详情' : '单块详情'}>
-          {isPresets ? <PresetDetail key={selected?.id || 'empty-preset'} preset={selected} onBack={back} navigate={navigate} openBlock={openBlock} /> : <Detail
+        <section className="shell right-shell" aria-label={pair ? '单块对比' : isArtist ? '艺人预设详情' : isPresets ? '预设详情' : '单块详情'}>
+          <div className="case-legend" role="status">
+            <i/>{pair ? "A/B 对比" : mobileDetail ? "已确认" : "同步预览"}
+            <span>{pair ? 'COMPARE' : isArtist ? 'ARTIST PACK' : isPresets ? 'SIGNAL CHAIN' : 'EFFECT BLOCK'}</span>
+          </div>
+          {pair ? <Workbench onEditing={setEditingPair} pair={pair} setPair={setPair} close={closeCompare} inspect={openBlock} /> :
+          isArtist ? <ArtistDetail key={selected?.id} pack={selected} onBack={back} navigate={navigate} choose={choose} /> :
+          isPresets ? <PresetDetail key={selected?.id || 'empty-preset'} preset={selected} onBack={back} navigate={navigate} openBlock={openBlock} /> : <Detail
             key={selected?.id || "empty"}
+            fromPreset={!!returnPreset}
+            compare={() => { setPair([selected.id, ""]); setMobileDetail(true); }}
             block={selected}
             onBack={back}
             navigate={navigate}
@@ -689,7 +755,7 @@ function App() {
         phase={phase}
         open={() => changeCover("open")}
         buttonRef={coverButtonRef}
-        count={data.blocks.length}
+        count={data.blocks.length} presetCount={presets.length} packCount={packs.length}
       />
     </div>
   );
